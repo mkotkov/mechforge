@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true" msdata:UseCurrentLocale="true">
+      <xsd:complexType>
+        <xsd:choice minOccurs="0" maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="StorageDescription" xml:space="preserve">
+    <value>EF Core / SQLite Normalized DB</value>
+  </data>
+  <data name="Fmt_SldprtFileName" xml:space="preserve">
+    <value>{0}.SLDPRT</value>
+  </data>
+  <data name="ErrFmt_UnsupportedFeatureType" xml:space="preserve">
+    <value>Unsupported feature type: {0}</value>
+  </data>
+  <data name="ErrFmt_UnsupportedFeatureEntity" xml:space="preserve">
+    <value>Unsupported feature entity: {0}</value>
+  </data>
+  <data name="DefaultPartCategory_Coupling" xml:space="preserve">
+    <value>Coupling</value>
+  </data>
+  <data name="DefaultPartCategory_Bearing" xml:space="preserve">
+    <value>Bearing</value>
+  </data>
+  <data name="DefaultMaterialCode" xml:space="preserve">
+    <value>Steel45</value>
+  </data>
+  <data name="DefaultMaterialName" xml:space="preserve">
+    <value>Steel 45 (C45)</value>
+  </data>
+  <data name="DefaultFilletSide" xml:space="preserve">
+    <value>FreeEnd</value>
+  </data>
+  <data name="DefaultChamferSide" xml:space="preserve">
+    <value>Left</value>
+  </data>
+  <data name="DefaultRebuildStatus" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="JsonStorageDescription" xml:space="preserve">
+    <value>JSON File Storage</value>
+  </data>
+  <data name="Err_SavePathRequired" xml:space="preserve">
+    <value>A file path is required for saving.</value>
+  </data>
+  <data name="Fmt_TempJsonPath" xml:space="preserve">
+    <value>{0}.{1:N}.tmp</value>
+  </data>
+  <data name="Err_LoadPathRequired" xml:space="preserve">
+    <value>A file path is required for loading.</value>
+  </data>
+  <data name="Err_InvalidJsonProject" xml:space="preserve">
+    <value>Unsupported or corrupted MechForge JSON project file.</value>
+  </data>
+  <data name="Table_Projects" xml:space="preserve">
+    <value>Projects</value>
+  </data>
+  <data name="Table_Mechanisms" xml:space="preserve">
+    <value>Mechanisms</value>
+  </data>
+  <data name="Table_MechanismConnections" xml:space="preserve">
+    <value>MechanismConnections</value>
+  </data>
+  <data name="Table_SubAssemblies" xml:space="preserve">
+    <value>SubAssemblies</value>
+  </data>
+  <data name="Table_Parts" xml:space="preserve">
+    <value>Parts</value>
+  </data>
+  <data name="Col_PartDiscriminator" xml:space="preserve">
+    <value>PartDiscriminator</value>
+  </data>
+  <data name="Disc_Shaft" xml:space="preserve">
+    <value>Shaft</value>
+  </data>
+  <data name="Disc_Standard" xml:space="preserve">
+    <value>Standard</value>
+  </data>
+  <data name="Table_ShaftSteps" xml:space="preserve">
+    <value>ShaftSteps</value>
+  </data>
+  <data name="Table_ShaftFeatures" xml:space="preserve">
+    <value>ShaftFeatures</value>
+  </data>
+  <data name="Col_FeatureType" xml:space="preserve">
+    <value>FeatureType</value>
+  </data>
+  <data name="Disc_Keyway" xml:space="preserve">
+    <value>Keyway</value>
+  </data>
+  <data name="Disc_Chamfer" xml:space="preserve">
+    <value>Chamfer</value>
+  </data>
+  <data name="Disc_Fillet" xml:space="preserve">
+    <value>Fillet</value>
+  </data>
+  <data name="Table_CadExports" xml:space="preserve">
+    <value>CadExports</value>
+  </data>
+  <data name="Table_CadMassProperties" xml:space="preserve">
+    <value>CadMassProperties</value>
+  </data>
+  <data name="Table_CadFiles" xml:space="preserve">
+    <value>CadFiles</value>
+  </data>
+</root>
