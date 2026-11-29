@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="MechForge.Core/MechForge.Core.csproj" />
+  <Project Path="MechForge.Persistence/MechForge.Persistence.csproj" />
+  <Project Path="MechForge.Cad/MechForge.Cad.csproj" />
+  <Project Path="MechForge.Wpf/MechForge.Wpf.csproj" />
+  <Project Path="MechForge.Tests/MechForge.Tests.csproj" />
+</Solution>
