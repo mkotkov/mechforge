@@ -1,0 +1,242 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true" msdata:UseCurrentLocale="true">
+      <xsd:complexType>
+        <xsd:choice minOccurs="0" maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Status_SwConnected" xml:space="preserve">
+    <value>SolidWorks COM Connected</value>
+  </data>
+  <data name="Status_FakeCadMode" xml:space="preserve">
+    <value>FakeCadService (No SolidWorks)</value>
+  </data>
+  <data name="ServiceName_FakeCad" xml:space="preserve">
+    <value>FakeCadService (Autonomous CAD Mode)</value>
+  </data>
+  <data name="Version_SimulatedCad" xml:space="preserve">
+    <value>Simulated CAD v1.0</value>
+  </data>
+  <data name="RebuildStatus_Error" xml:space="preserve">
+    <value>Error</value>
+  </data>
+  <data name="Err_ZeroSteps" xml:space="preserve">
+    <value>Cannot generate CAD model for a shaft with zero steps.</value>
+  </data>
+  <data name="Step1_FakeInit" xml:space="preserve">
+    <value>1/4: Initializing simulated SolidWorks part document...</value>
+  </data>
+  <data name="LogFmt_FakeCreatedPart" xml:space="preserve">
+    <value>Created simulated part '{0}.SLDPRT' | Material: {1}</value>
+  </data>
+  <data name="Step2_FakeRevolve" xml:space="preserve">
+    <value>2/4: Generating stepped revolve profile...</value>
+  </data>
+  <data name="LogFmt_FakeStepRevolve" xml:space="preserve">
+    <value>Boss-Revolve1 Step #{0}: Ø{1:0.#}×{2:0.#} mm at X={3:0.##} mm ({4})</value>
+  </data>
+  <data name="Step3_FakeFeatures" xml:space="preserve">
+    <value>3/4: Applying keyways, chamfers, and fillets...</value>
+  </data>
+  <data name="Fmt_FeaturePrefix" xml:space="preserve">
+    <value>{0}{1}</value>
+  </data>
+  <data name="LogFmt_FeatureOp" xml:space="preserve">
+    <value>[{0}] {1}</value>
+  </data>
+  <data name="Step4_FakeMass" xml:space="preserve">
+    <value>4/4: Computing IMassProperty &amp; rendering 3D thumbnail...</value>
+  </data>
+  <data name="PayloadFormat" xml:space="preserve">
+    <value>MechForge.CadPayload.v1</value>
+  </data>
+  <data name="EngineMode_Simulated" xml:space="preserve">
+    <value>Simulated</value>
+  </data>
+  <data name="Fmt_SimulatedPartFileName" xml:space="preserve">
+    <value>{0}.SLDPRT.json</value>
+  </data>
+  <data name="CadVersion_SimulatedDetailed" xml:space="preserve">
+    <value>Simulated CAD v1.0 (FakeCadService)</value>
+  </data>
+  <data name="RebuildStatus_Ok" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="MsgFmt_FakeBuildComplete" xml:space="preserve">
+    <value>Simulated CAD build complete ({0:0.###} kg, {1} steps).</value>
+  </data>
+  <data name="PngChunk_Ihdr" xml:space="preserve">
+    <value>IHDR</value>
+  </data>
+  <data name="PngChunk_Idat" xml:space="preserve">
+    <value>IDAT</value>
+  </data>
+  <data name="PngChunk_Iend" xml:space="preserve">
+    <value>IEND</value>
+  </data>
+  <data name="Os_Windows" xml:space="preserve">
+    <value>windows</value>
+  </data>
+  <data name="ServiceName_SwCom" xml:space="preserve">
+    <value>SolidWorks COM API</value>
+  </data>
+  <data name="ProgId_SwApp" xml:space="preserve">
+    <value>SldWorks.Application</value>
+  </data>
+  <data name="Status_Unavailable" xml:space="preserve">
+    <value>Unavailable</value>
+  </data>
+  <data name="ErrFmt_SwProgIdNotRegistered" xml:space="preserve">
+    <value>SolidWorks COM ProgID '{0}' is not registered on this machine.</value>
+  </data>
+  <data name="ServiceName_SwComShort" xml:space="preserve">
+    <value>SolidWorks COM</value>
+  </data>
+  <data name="Stage_ConnectSw" xml:space="preserve">
+    <value>Connecting to SolidWorks COM server</value>
+  </data>
+  <data name="Step1_SwConnect" xml:space="preserve">
+    <value>1/4: Connecting to SolidWorks COM server...</value>
+  </data>
+  <data name="Err_SwInstantiateFailed" xml:space="preserve">
+    <value>Failed to instantiate SldWorks.Application.</value>
+  </data>
+  <data name="Prop_Visible" xml:space="preserve">
+    <value>Visible</value>
+  </data>
+  <data name="Method_RevisionNumber" xml:space="preserve">
+    <value>RevisionNumber</value>
+  </data>
+  <data name="Product_SolidWorks" xml:space="preserve">
+    <value>SolidWorks</value>
+  </data>
+  <data name="LogFmt_SwConnected" xml:space="preserve">
+    <value>Connected to SolidWorks ({0}).</value>
+  </data>
+  <data name="Stage_CreatePart" xml:space="preserve">
+    <value>Creating Part document</value>
+  </data>
+  <data name="Step2_SwCreatePart" xml:space="preserve">
+    <value>2/4: Creating Part document and stepped revolve profile...</value>
+  </data>
+  <data name="Method_NewPart" xml:space="preserve">
+    <value>NewPart</value>
+  </data>
+  <data name="Err_SwNewPartNull" xml:space="preserve">
+    <value>SolidWorks NewPart() returned null.</value>
+  </data>
+  <data name="Method_SetUserPrefInt" xml:space="preserve">
+    <value>SetUserPreferenceIntegerValue</value>
+  </data>
+  <data name="Method_SetUserPrefDouble" xml:space="preserve">
+    <value>SetUserPreferenceDoubleValue</value>
+  </data>
+  <data name="Prop_SketchManager" xml:space="preserve">
+    <value>SketchManager</value>
+  </data>
+  <data name="Log_SketchInserted" xml:space="preserve">
+    <value>Inserted stepped shaft profile sketch on Front Plane.</value>
+  </data>
+  <data name="Stage_Revolve" xml:space="preserve">
+    <value>Executing Boss-Revolve2</value>
+  </data>
+  <data name="Method_FeatureManager" xml:space="preserve">
+    <value>FeatureManager</value>
+  </data>
+  <data name="Method_FeatureRevolve2" xml:space="preserve">
+    <value>FeatureRevolve2</value>
+  </data>
+  <data name="Stage_Revolve360" xml:space="preserve">
+    <value>Executing FeatureRevolve2 (360° solid revolve)</value>
+  </data>
+  <data name="Err_SwRevolveNull" xml:space="preserve">
+    <value>FeatureRevolve2 returned null feature.</value>
+  </data>
+  <data name="Log_RevolveExecuted" xml:space="preserve">
+    <value>Executed FeatureRevolve2 (360° solid shaft body).</value>
+  </data>
+  <data name="Stage_CutFeatures" xml:space="preserve">
+    <value>Cutting constructive shaft features</value>
+  </data>
+  <data name="Step3_SwFeatures" xml:space="preserve">
+    <value>3/4: Cutting keyways, chamfers, and fillets...</value>
+  </data>
+  <data name="LogFmt_SwFeatureSkipped" xml:space="preserve">
+    <value>Skipped feature '{0}' (no matching step).</value>
+  </data>
+  <data name="LogFmt_SwFeatureAttempted" xml:space="preserve">
+    <value>Attempted SolidWorks feature operation: {0}</value>
+  </data>
+  <data name="Stage_MassProps" xml:space="preserve">
+    <value>Reading IMassProperty from SolidWorks</value>
+  </data>
+  <data name="Step4_SwMassProps" xml:space="preserve">
+    <value>4/4: Reading IMassProperty from SolidWorks...</value>
+  </data>
+  <data name="Prop_Extension" xml:space="preserve">
+    <value>Extension</value>
+  </data>
+  <data name="Method_GetMassProperties" xml:space="preserve">
+    <value>GetMassProperties</value>
+  </data>
+  <data name="LogFmt_SwMassRead" xml:space="preserve">
+    <value>Read IMassProperty: Mass={0:0.###} kg, Vol={1:N0} mm³.</value>
+  </data>
+  <data name="LogFmt_SwMassFallback" xml:space="preserve">
+    <value>IMassProperty fallback to analytical mass: {0:0.###} kg.</value>
+  </data>
+  <data name="Fmt_SwPartFileName" xml:space="preserve">
+    <value>{0}.SLDPRT</value>
+  </data>
+  <data name="MsgFmt_SwBuildComplete" xml:space="preserve">
+    <value>SolidWorks {0} build complete ({1:0.###} kg).</value>
+  </data>
+  <data name="ErrFmt_SwComFailed" xml:space="preserve">
+    <value>SolidWorks COM automation error: {0}</value>
+  </data>
+</root>
