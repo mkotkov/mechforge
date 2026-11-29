@@ -1,0 +1,481 @@
+<Window x:Class="MechForge.Wpf.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="clr-namespace:MechForge.Wpf.Controls"
+        xmlns:features="clr-namespace:MechForge.Core.Domain.Features;assembly=MechForge.Core"
+        xmlns:props="clr-namespace:MechForge.Wpf.Properties"
+        Title="{x:Static props:Resources.AppTitle}"
+        Height="900" Width="1500" MinHeight="720" MinWidth="1160"
+        Background="{StaticResource AppBackgroundBrush}">
+
+    <DockPanel>
+        <!-- TOP PILL NAVIGATION BAR -->
+        <Border DockPanel.Dock="Top" Background="#FFFFFF" BorderBrush="{StaticResource BorderSubtleBrush}" BorderThickness="0,0,0,1" Padding="18,10">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <Border Background="#111827" CornerRadius="8" Padding="8,4" Margin="0,0,10,0">
+                        <TextBlock Text="{x:Static props:Resources.AppMonogram}" Foreground="White" FontWeight="Bold" FontSize="14"/>
+                    </Border>
+                    <TextBlock Text="{x:Static props:Resources.AppBrand}" FontSize="18" FontWeight="Bold" Foreground="{StaticResource TextPrimaryBrush}" VerticalAlignment="Center"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <Button Content="{x:Static props:Resources.Tab_ShaftEditor}" Style="{StaticResource PrimaryPillButtonStyle}" Command="{Binding SelectTabCommand}" CommandParameter="0"/>
+                    <Button Content="{x:Static props:Resources.Tab_Mechanisms}" Style="{StaticResource PillButtonStyle}" Command="{Binding SelectTabCommand}" CommandParameter="1"/>
+                    <Button Content="{x:Static props:Resources.Tab_Bom}" Style="{StaticResource PillButtonStyle}" Command="{Binding SelectTabCommand}" CommandParameter="2"/>
+                    <Button Content="{x:Static props:Resources.Tab_Analysis}" Style="{StaticResource PillButtonStyle}" Command="{Binding SelectTabCommand}" CommandParameter="3"/>
+                    <Button Content="{x:Static props:Resources.Tab_Storage}" Style="{StaticResource PillButtonStyle}" Command="{Binding SelectTabCommand}" CommandParameter="4"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Border Background="#F1F5F9" BorderBrush="#CBD5E1" BorderThickness="1" CornerRadius="14" Padding="10,5" Margin="0,0,8,0">
+                        <StackPanel Orientation="Horizontal">
+                            <Ellipse Width="8" Height="8" Fill="#16A34A" Margin="0,0,6,0" VerticalAlignment="Center"/>
+                            <TextBlock Text="{Binding CadServiceStatus}" FontSize="12" FontWeight="Medium" Foreground="#334155"/>
+                        </StackPanel>
+                    </Border>
+                    <Button Content="{x:Static props:Resources.Btn_BuildInSolidWorks}" Style="{StaticResource PrimaryPillButtonStyle}" Command="{Binding BuildInSolidWorksCommand}" Padding="16,7"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- SUB-HEADER KPI STRIP -->
+        <Border DockPanel.Dock="Top" Background="{StaticResource AppBackgroundBrush}" Padding="18,10,18,4">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock Text="{Binding SelectedShaft.Name, FallbackValue={x:Static props:Resources.Fallback_NoShaftSelected}}" FontSize="22" FontWeight="Bold" Foreground="{StaticResource TextPrimaryBrush}"/>
+                    <Border Background="#E2E8F0" CornerRadius="10" Padding="8,3" Margin="10,0,0,0" VerticalAlignment="Center">
+                        <TextBlock Text="{Binding SelectedMechanism.Name, FallbackValue={x:Static props:Resources.Fallback_Mechanism}}" FontSize="11.5" FontWeight="SemiBold" Foreground="#334155"/>
+                    </Border>
+                </StackPanel>
+
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                    <StackPanel Orientation="Horizontal" Margin="14,0">
+                        <TextBlock Text="{x:Static props:Resources.Kpi_ShaftMass}" Foreground="{StaticResource TextSecondaryBrush}" VerticalAlignment="Center" FontSize="13"/>
+                        <Border Background="#DCFCE7" CornerRadius="10" Padding="8,3">
+                            <TextBlock Text="{Binding CadMassDisplay}" Foreground="#166534" FontWeight="Bold" FontSize="13"/>
+                        </Border>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="14,0">
+                        <TextBlock Text="{x:Static props:Resources.Kpi_Torque}" Foreground="{StaticResource TextSecondaryBrush}" VerticalAlignment="Center" FontSize="13"/>
+                        <TextBlock Text="{Binding SelectedShaft.TorqueNm, StringFormat={x:Static props:Resources.Fmt_TorqueNm}}" FontWeight="Bold" FontSize="14" VerticalAlignment="Center"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="14,0">
+                        <TextBlock Text="{x:Static props:Resources.Kpi_NodeMass}" Foreground="{StaticResource TextSecondaryBrush}" VerticalAlignment="Center" FontSize="13"/>
+                        <TextBlock Text="{Binding SelectedAssemblyMassKg, StringFormat={x:Static props:Resources.Fmt_NodeMassKg}}" FontWeight="Bold" FontSize="14" VerticalAlignment="Center"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="14,0,0,0">
+                        <TextBlock Text="{x:Static props:Resources.Kpi_ErrorsWarnings}" Foreground="{StaticResource TextSecondaryBrush}" VerticalAlignment="Center" FontSize="13"/>
+                        <Border Background="#FEE2E2" CornerRadius="10" Padding="8,2" Margin="2,0">
+                            <TextBlock Text="{Binding ErrorCount}" Foreground="#991B1B" FontWeight="Bold"/>
+                        </Border>
+                        <Border Background="#FEF3C7" CornerRadius="10" Padding="8,2" Margin="2,0">
+                            <TextBlock Text="{Binding WarningCount}" Foreground="#92400E" FontWeight="Bold"/>
+                        </Border>
+                    </StackPanel>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- BOTTOM STATUS BAR -->
+        <StatusBar DockPanel.Dock="Bottom" Background="#FFFFFF" BorderBrush="{StaticResource BorderSubtleBrush}" BorderThickness="0,1,0,0">
+            <StatusBarItem>
+                <TextBlock Text="{Binding StatusMessage}" Foreground="#334155" FontWeight="Medium"/>
+            </StatusBarItem>
+            <StatusBarItem HorizontalAlignment="Right">
+                <StackPanel Orientation="Horizontal">
+                    <ProgressBar Width="160" Height="10" Minimum="0" Maximum="100" Value="{Binding Progress}" Margin="0,0,8,0"/>
+                    <Button Content="{x:Static props:Resources.Btn_Cancel}" Command="{Binding CancelOperationCommand}" Padding="8,2" FontSize="11"/>
+                </StackPanel>
+            </StatusBarItem>
+        </StatusBar>
+
+        <!-- MAIN WORKSPACE -->
+        <Grid Margin="14,8,14,12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="290"/>
+                <ColumnDefinition Width="12"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- LEFT CARD: PRODUCT BOM TREE -->
+            <Border Grid.Column="0" Style="{StaticResource CardStyle}">
+                <DockPanel>
+                    <StackPanel DockPanel.Dock="Top">
+                        <TextBlock Text="{x:Static props:Resources.Tree_Title}" FontSize="15" FontWeight="Bold" Foreground="{StaticResource TextPrimaryBrush}"/>
+                        <TextBlock Text="{x:Static props:Resources.Tree_Subtitle}" FontSize="11.5" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,2,0,8"/>
+                        <TextBox Text="{Binding SearchQuery, UpdateSourceTrigger=PropertyChanged}" ToolTip="{x:Static props:Resources.Tree_SearchTooltip}"/>
+                    </StackPanel>
+
+                    <StackPanel DockPanel.Dock="Bottom" Margin="0,8,0,0">
+                        <UniformGrid Columns="2">
+                            <Button Content="{x:Static props:Resources.Btn_AddMechanism}" Style="{StaticResource PillButtonStyle}" Command="{Binding AddMechanismCommand}" FontSize="11.5"/>
+                            <Button Content="{x:Static props:Resources.Btn_AddSubAssembly}" Style="{StaticResource PillButtonStyle}" Command="{Binding AddAssemblyCommand}" FontSize="11.5"/>
+                            <Button Content="{x:Static props:Resources.Btn_AddShaft}" Style="{StaticResource PillButtonStyle}" Command="{Binding AddShaftCommand}" FontSize="11.5"/>
+                            <Button Content="{x:Static props:Resources.Btn_AddBearing}" Style="{StaticResource PillButtonStyle}" Command="{Binding AddBearingPartCommand}" FontSize="11.5"/>
+                        </UniformGrid>
+                        <Button Content="{x:Static props:Resources.Btn_DeleteSelected}" Style="{StaticResource PillButtonStyle}" Command="{Binding DeleteSelectedNodeCommand}" FontSize="11.5" Margin="3,2,3,2"/>
+                        <TextBlock Text="{x:Static props:Resources.Tree_QuickTemplates}" FontSize="11" Foreground="{StaticResource TextSecondaryBrush}" Margin="4,6,0,2"/>
+                        <UniformGrid Columns="3">
+                            <Button Content="{x:Static props:Resources.Btn_TemplateInput}" Style="{StaticResource PillButtonStyle}" Command="{Binding ApplyShaftTemplateCommand}" CommandParameter="Input" FontSize="11"/>
+                            <Button Content="{x:Static props:Resources.Btn_TemplateMiddle}" Style="{StaticResource PillButtonStyle}" Command="{Binding ApplyShaftTemplateCommand}" CommandParameter="Intermediate" FontSize="11"/>
+                            <Button Content="{x:Static props:Resources.Btn_TemplateOutput}" Style="{StaticResource PillButtonStyle}" Command="{Binding ApplyShaftTemplateCommand}" CommandParameter="Output" FontSize="11"/>
+                        </UniformGrid>
+                    </StackPanel>
+
+                    <TreeView ItemsSource="{Binding MechanismNodes}" SelectedItemChanged="TreeView_SelectedItemChanged" BorderThickness="0" Background="Transparent">
+                        <TreeView.ItemContainerStyle>
+                            <Style TargetType="TreeViewItem">
+                                <Setter Property="IsExpanded" Value="True"/>
+                                <Setter Property="Padding" Value="2,3"/>
+                            </Style>
+                        </TreeView.ItemContainerStyle>
+                        <TreeView.Resources>
+                            <HierarchicalDataTemplate DataType="{x:Type controls:ProjectTreeNode}" ItemsSource="{Binding Children}">
+                                <StackPanel Margin="2,2">
+                                    <StackPanel Orientation="Horizontal">
+                                        <Border Background="#EFF6FF" CornerRadius="6" Padding="5,1" Margin="0,0,6,0">
+                                            <TextBlock Text="{Binding Badge}" FontSize="9.5" FontWeight="Bold" Foreground="#1D4ED8"/>
+                                        </Border>
+                                        <TextBlock Text="{Binding Title}" FontWeight="SemiBold" FontSize="12.5" Foreground="#0F172A"/>
+                                    </StackPanel>
+                                    <TextBlock Text="{Binding Subtitle}" FontSize="11" Foreground="#64748B" Margin="2,1,0,0"/>
+                                </StackPanel>
+                            </HierarchicalDataTemplate>
+                        </TreeView.Resources>
+                    </TreeView>
+                </DockPanel>
+            </Border>
+
+            <!-- RIGHT WORKSPACE TABS -->
+            <TabControl Grid.Column="2" SelectedIndex="{Binding SelectedTabIndex}" Background="Transparent" BorderThickness="0">
+                <!-- TAB 0: SHAFT DESIGNER (HERO CANVAS + EDITOR + VALIDATION/CAD OUTPUT) -->
+                <TabItem Header="{x:Static props:Resources.Tab_ShaftEditor}" Visibility="Collapsed">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="12"/>
+                            <ColumnDefinition Width="320"/>
+                        </Grid.ColumnDefinitions>
+
+                        <!-- CENTER COLUMN: 2D BLUEPRINT + STEPS TABLE + FEATURES -->
+                        <Grid Grid.Column="0">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="240"/>
+                                <RowDefinition Height="12"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+
+                            <!-- HERO 2D BLUEPRINT CARD -->
+                            <Border Grid.Row="0" Style="{StaticResource CardStyle}" Padding="10">
+                                <Grid>
+                                    <controls:ShaftPreview Steps="{Binding ShaftSteps}"
+                                                           MatingParts="{Binding CurrentAssemblyMatingParts}"
+                                                           ZoomFactor="{Binding PreviewZoom}"
+                                                           RenderTick="{Binding PreviewRenderTick}"/>
+
+                                    <!-- Floating Zoom Controls -->
+                                    <Border Background="#FFFFFF" BorderBrush="#CBD5E1" BorderThickness="1" CornerRadius="14"
+                                            HorizontalAlignment="Left" VerticalAlignment="Top" Margin="8" Padding="4">
+                                        <StackPanel>
+                                            <Button Content="{x:Static props:Resources.Zoom_In}" Command="{Binding ZoomInCommand}" Width="26" Height="26" FontWeight="Bold" Background="Transparent" BorderThickness="0"/>
+                                            <Button Content="{x:Static props:Resources.Zoom_Out}" Command="{Binding ZoomOutCommand}" Width="26" Height="26" FontWeight="Bold" Background="Transparent" BorderThickness="0"/>
+                                            <Button Content="{x:Static props:Resources.Zoom_Reset}" Command="{Binding ZoomResetCommand}" Width="26" Height="22" FontSize="10" Background="Transparent" BorderThickness="0"/>
+                                        </StackPanel>
+                                    </Border>
+
+                                    <Border Background="#FFFFFF" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="10"
+                                            HorizontalAlignment="Right" VerticalAlignment="Top" Margin="8" Padding="8,4">
+                                        <TextBlock Text="{Binding SelectedShaft.TotalLengthMm, StringFormat={x:Static props:Resources.Fmt_TotalLength}}" FontSize="11.5" FontWeight="SemiBold"/>
+                                    </Border>
+                                </Grid>
+                            </Border>
+
+                            <!-- STEPS & FEATURES EDITOR CARD -->
+                            <Border Grid.Row="2" Style="{StaticResource CardStyle}">
+                                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                                    <StackPanel>
+                                        <!-- Material & Load Inputs -->
+                                        <WrapPanel Margin="0,0,0,8">
+                                            <StackPanel Width="180" Margin="0,0,10,0">
+                                                <TextBlock Text="{x:Static props:Resources.Label_ShaftName}" FontSize="11.5" Foreground="{StaticResource TextSecondaryBrush}"/>
+                                                <TextBox Text="{Binding SelectedShaft.Name, UpdateSourceTrigger=PropertyChanged}"/>
+                                            </StackPanel>
+                                            <StackPanel Width="210" Margin="0,0,10,0">
+                                                <TextBlock Text="{x:Static props:Resources.Label_Material}" FontSize="11.5" Foreground="{StaticResource TextSecondaryBrush}"/>
+                                                <ComboBox ItemsSource="{Binding AvailableMaterials}" SelectedItem="{Binding SelectedShaft.Material}" SelectionChanged="ParameterInput_Changed"/>
+                                            </StackPanel>
+                                            <StackPanel Width="115" Margin="0,0,10,0">
+                                                <TextBlock Text="{x:Static props:Resources.Label_Torque}" FontSize="11.5" Foreground="{StaticResource TextSecondaryBrush}"/>
+                                                <TextBox Text="{Binding SelectedShaft.TorqueNm}" LostFocus="ParameterInput_Changed"/>
+                                            </StackPanel>
+                                            <StackPanel Width="125" Margin="0,0,10,0">
+                                                <TextBlock Text="{x:Static props:Resources.Label_Bending}" FontSize="11.5" Foreground="{StaticResource TextSecondaryBrush}"/>
+                                                <TextBox Text="{Binding SelectedShaft.BendingMomentNm}" LostFocus="ParameterInput_Changed"/>
+                                            </StackPanel>
+                                        </WrapPanel>
+
+                                        <!-- Steps Table -->
+                                        <DockPanel Margin="0,4">
+                                            <TextBlock Text="{x:Static props:Resources.Section_SteppedGeometry}" FontWeight="Bold" FontSize="14" VerticalAlignment="Center"/>
+                                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                                                <Button Content="{x:Static props:Resources.Btn_AddStep}" Style="{StaticResource PillButtonStyle}" Command="{Binding AddStepCommand}" FontSize="11.5"/>
+                                                <Button Content="{x:Static props:Resources.Btn_RemoveStep}" Style="{StaticResource PillButtonStyle}" Command="{Binding RemoveStepCommand}" FontSize="11.5"/>
+                                                <Button Content="{x:Static props:Resources.Btn_MoveUp}" Style="{StaticResource PillButtonStyle}" Command="{Binding MoveStepUpCommand}" FontSize="11.5"/>
+                                                <Button Content="{x:Static props:Resources.Btn_MoveDown}" Style="{StaticResource PillButtonStyle}" Command="{Binding MoveStepDownCommand}" FontSize="11.5"/>
+                                                <Button Content="{x:Static props:Resources.Btn_ValidateCalculate}" Style="{StaticResource PrimaryPillButtonStyle}" Command="{Binding ValidateAndCalculateCommand}" FontSize="11.5"/>
+                                            </StackPanel>
+                                        </DockPanel>
+
+                                        <DataGrid ItemsSource="{Binding ShaftSteps}"
+                                                  SelectedItem="{Binding SelectedStep}"
+                                                  AutoGenerateColumns="False"
+                                                  CanUserAddRows="False"
+                                                  HeadersVisibility="Column"
+                                                  MinHeight="145"
+                                                  CellEditEnding="DataGrid_CellEditEnding">
+                                            <DataGrid.Columns>
+                                                <DataGridTextColumn Header="{x:Static props:Resources.Col_Index}" Binding="{Binding OrderIndex}" IsReadOnly="True" Width="35"/>
+                                                <DataGridTextColumn Header="{x:Static props:Resources.Col_StepName}" Binding="{Binding Name, UpdateSourceTrigger=PropertyChanged}" Width="2*"/>
+                                                <DataGridTextColumn Header="{x:Static props:Resources.Col_Diameter}" Binding="{Binding DiameterMm}" Width="*"/>
+                                                <DataGridTextColumn Header="{x:Static props:Resources.Col_Length}" Binding="{Binding LengthMm}" Width="*"/>
+                                                <DataGridComboBoxColumn Header="{x:Static props:Resources.Col_Purpose}" SelectedItemBinding="{Binding Purpose}" ItemsSource="{x:Static controls:EnumLists.StepPurposes}" Width="1.2*"/>
+                                            </DataGrid.Columns>
+                                        </DataGrid>
+
+                                        <!-- Constructive Features for Selected Step -->
+                                        <Border Background="#F8FAFC" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="8" Padding="10" Margin="0,10,0,0">
+                                            <StackPanel>
+                                                <DockPanel>
+                                                    <TextBlock Text="{Binding SelectedStep.Name, StringFormat={x:Static props:Resources.Fmt_StepFeatures}, FallbackValue={x:Static props:Resources.Fallback_StepFeatures}}" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                                                        <Button Content="{x:Static props:Resources.Btn_AddKeyway}" Style="{StaticResource PillButtonStyle}" Command="{Binding AddStandardKeywayCommand}" FontSize="11"/>
+                                                        <Button Content="{x:Static props:Resources.Btn_AddChamfer}" Style="{StaticResource PillButtonStyle}" Command="{Binding AddChamferCommand}" FontSize="11"/>
+                                                        <Button Content="{x:Static props:Resources.Btn_AddFillet}" Style="{StaticResource PillButtonStyle}" Command="{Binding AddFilletCommand}" FontSize="11"/>
+                                                        <Button Content="{x:Static props:Resources.Btn_DeleteFeature}" Style="{StaticResource PillButtonStyle}" Command="{Binding RemoveSelectedFeatureCommand}" FontSize="11"/>
+                                                    </StackPanel>
+                                                </DockPanel>
+
+                                                <ListBox ItemsSource="{Binding StepFeatures}" SelectedItem="{Binding SelectedFeature}" MinHeight="65" MaxHeight="110" Margin="0,6,0,0" BorderThickness="0" Background="Transparent">
+                                                    <ListBox.ItemTemplate>
+                                                        <DataTemplate DataType="{x:Type features:ShaftFeatureBase}">
+                                                            <StackPanel Orientation="Horizontal" Margin="0,2">
+                                                                <Border Background="#E0E7FF" CornerRadius="6" Padding="6,1" Margin="0,0,8,0">
+                                                                    <TextBlock Text="{Binding FeatureKind}" FontSize="10.5" FontWeight="Bold" Foreground="#3730A3"/>
+                                                                </Border>
+                                                                <TextBlock Text="{Binding Summary}" FontSize="12" Foreground="#1E293B"/>
+                                                            </StackPanel>
+                                                        </DataTemplate>
+                                                    </ListBox.ItemTemplate>
+                                                </ListBox>
+                                            </StackPanel>
+                                        </Border>
+                                    </StackPanel>
+                                </ScrollViewer>
+                            </Border>
+                        </Grid>
+
+                        <!-- RIGHT COLUMN: VALIDATION & SOLIDWORKS IMASSPROPERTY OUTPUT -->
+                        <Grid Grid.Column="2">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="*"/>
+                                <RowDefinition Height="12"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+
+                            <!-- VALIDATION CARD -->
+                            <Border Grid.Row="0" Style="{StaticResource CardStyle}">
+                                <DockPanel>
+                                    <TextBlock DockPanel.Dock="Top" Text="{x:Static props:Resources.Section_Validation}" FontSize="15" FontWeight="Bold" Margin="0,0,0,8"/>
+                                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                                        <ItemsControl ItemsSource="{Binding ValidationIssues}">
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate>
+                                                    <Border Background="#F8FAFC" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="8" Padding="8" Margin="0,0,0,6">
+                                                        <StackPanel>
+                                                            <StackPanel Orientation="Horizontal">
+                                                                <TextBlock Text="{Binding Severity}" FontWeight="Bold" FontSize="11" Foreground="#B91C1C" Margin="0,0,6,0"/>
+                                                                <TextBlock Text="{Binding Code}" FontSize="10.5" Foreground="#64748B"/>
+                                                            </StackPanel>
+                                                            <TextBlock Text="{Binding Message}" TextWrapping="Wrap" FontSize="12" Foreground="#1E293B" Margin="0,3,0,0"/>
+                                                        </StackPanel>
+                                                    </Border>
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                                    </ScrollViewer>
+                                </DockPanel>
+                            </Border>
+
+                            <!-- SOLIDWORKS OUTPUT & IMASSPROPERTY CARD -->
+                            <Border Grid.Row="2" Style="{StaticResource CardStyle}">
+                                <StackPanel>
+                                    <TextBlock Text="{x:Static props:Resources.Section_SwMassProperty}" FontSize="15" FontWeight="Bold"/>
+                                    <TextBlock Text="{Binding CadRebuildInfo}" FontSize="11" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,2,0,8"/>
+
+                                    <Border Background="#F8FAFC" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="8" Height="115" Margin="0,0,0,8">
+                                        <Image Source="{Binding CadPreviewImage}" Stretch="Uniform"/>
+                                    </Border>
+
+                                    <Grid Margin="0,2">
+                                        <TextBlock Text="{x:Static props:Resources.Label_Mass}" Foreground="{StaticResource TextSecondaryBrush}"/>
+                                        <TextBlock Text="{Binding CadMassDisplay}" HorizontalAlignment="Right" FontWeight="SemiBold"/>
+                                    </Grid>
+                                    <Grid Margin="0,2">
+                                        <TextBlock Text="{x:Static props:Resources.Label_Volume}" Foreground="{StaticResource TextSecondaryBrush}"/>
+                                        <TextBlock Text="{Binding CadVolumeDisplay}" HorizontalAlignment="Right" FontWeight="SemiBold"/>
+                                    </Grid>
+                                    <Grid Margin="0,2">
+                                        <TextBlock Text="{x:Static props:Resources.Label_CenterOfMass}" Foreground="{StaticResource TextSecondaryBrush}"/>
+                                        <TextBlock Text="{Binding CadCenterOfMassDisplay}" HorizontalAlignment="Right" FontWeight="SemiBold"/>
+                                    </Grid>
+                                    <Grid Margin="0,2,0,8">
+                                        <TextBlock Text="{x:Static props:Resources.Label_AxialInertia}" Foreground="{StaticResource TextSecondaryBrush}"/>
+                                        <TextBlock Text="{Binding CadInertiaDisplay}" HorizontalAlignment="Right" FontWeight="SemiBold"/>
+                                    </Grid>
+
+                                    <Button Content="{x:Static props:Resources.Btn_DownloadSldprt}" Style="{StaticResource PrimaryPillButtonStyle}" Command="{Binding DownloadCadPartCommand}" HorizontalAlignment="Stretch"/>
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+                    </Grid>
+                </TabItem>
+
+                <!-- TAB 1: MECHANISMS & KINEMATIC CONNECTIONS -->
+                <TabItem Header="{x:Static props:Resources.TabHeader_Mechanisms}" Visibility="Collapsed">
+                    <Border Style="{StaticResource CardStyle}">
+                        <StackPanel>
+                            <DockPanel Margin="0,0,0,12">
+                                <StackPanel>
+                                    <TextBlock Text="{x:Static props:Resources.Mech_Title}" FontSize="20" FontWeight="Bold"/>
+                                    <TextBlock Text="{x:Static props:Resources.Mech_Subtitle}" Foreground="{StaticResource TextSecondaryBrush}"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                                    <Button Content="{x:Static props:Resources.Btn_AddKinematicLink}" Style="{StaticResource PillButtonStyle}" Command="{Binding AddMechanismConnectionCommand}"/>
+                                    <Button Content="{x:Static props:Resources.Btn_PropagateTorques}" Style="{StaticResource PrimaryPillButtonStyle}" Command="{Binding PropagateTorquesCommand}"/>
+                                </StackPanel>
+                            </DockPanel>
+
+                            <DataGrid ItemsSource="{Binding MechanismSummaries}" AutoGenerateColumns="False" IsReadOnly="True" MinHeight="180" Margin="0,0,0,16">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="{x:Static props:Resources.Col_Code}" Binding="{Binding Code}" Width="90"/>
+                                    <DataGridTextColumn Header="{x:Static props:Resources.Col_Mechanism}" Binding="{Binding MechanismName}" Width="2*"/>
+                                    <DataGridTextColumn Header="{x:Static props:Resources.Col_Nodes}" Binding="{Binding AssembliesCount}" Width="75"/>
+                                    <DataGridTextColumn Header="{x:Static props:Resources.Col_Parts}" Binding="{Binding PartsCount}" Width="75"/>
+                                    <DataGridTextColumn Header="{x:Static props:Resources.Col_Power}" Binding="{Binding InputPowerKw, StringFormat=F1}" Width="*"/>
+                                    <DataGridTextColumn Header="{x:Static props:Resources.Col_InputTorque}" Binding="{Binding InputTorqueNm, StringFormat=F1}" Width="*"/>
+                                    <DataGridTextColumn Header="{x:Static props:Resources.Col_TotalMass}" Binding="{Binding TotalMassKg, StringFormat=F2}" Width="*"/>
+                                </DataGrid.Columns>
+                            </DataGrid>
+
+                            <TextBlock Text="{x:Static props:Resources.Section_KinematicLinks}" FontSize="15" FontWeight="Bold" Margin="0,0,0,6"/>
+                            <DataGrid ItemsSource="{Binding Project.Connections}" AutoGenerateColumns="False" CanUserAddRows="False" MinHeight="140">
+                                <DataGrid.Columns>
+                                    <DataGridComboBoxColumn Header="{x:Static props:Resources.Col_ConnectionType}" SelectedItemBinding="{Binding Type}" ItemsSource="{x:Static controls:EnumLists.ConnectionTypes}" Width="*"/>
+                                    <DataGridTextColumn Header="{x:Static props:Resources.Col_GearRatio}" Binding="{Binding GearRatio}" Width="*"/>
+                                    <DataGridTextColumn Header="{x:Static props:Resources.Col_Efficiency}" Binding="{Binding Efficiency}" Width="*"/>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </StackPanel>
+                    </Border>
+                </TabItem>
+
+                <!-- TAB 2: ASSEMBLY & BOM -->
+                <TabItem Header="{x:Static props:Resources.TabHeader_Bom}" Visibility="Collapsed">
+                    <Border Style="{StaticResource CardStyle}">
+                        <StackPanel>
+                            <DockPanel Margin="0,0,0,12">
+                                <StackPanel>
+                                    <TextBlock Text="{x:Static props:Resources.Bom_Title}" FontSize="20" FontWeight="Bold"/>
+                                    <TextBlock Text="{Binding Project.TotalProjectMassKg, StringFormat={x:Static props:Resources.Fmt_TotalProjectMass}}" Foreground="{StaticResource TextSecondaryBrush}"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                                    <Button Content="{x:Static props:Resources.Btn_RefreshBom}" Style="{StaticResource PillButtonStyle}" Command="{Binding RefreshBomCommand}"/>
+                                    <Button Content="{x:Static props:Resources.Btn_ExportBomCsv}" Style="{StaticResource PrimaryPillButtonStyle}" Command="{Binding ExportBomCsvCommand}"/>
+                                </StackPanel>
+                            </DockPanel>
+
+                            <DataGrid ItemsSource="{Binding BomRows}" AutoGenerateColumns="False" IsReadOnly="True" MinHeight="380">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="{x:Static props:Resources.Col_Mechanism}" Binding="{Binding Mechanism}" Width="1.4*"/>
+                                    <DataGridTextColumn Header="{x:Static props:Resources.Col_SubAssembly}" Binding="{Binding Assembly}" Width="1.4*"/>
+                                    <DataGridTextColumn Header="{x:Static props:Resources.Col_PartNo}" Binding="{Binding PartNumber}" Width="100"/>
+                                    <DataGridTextColumn Header="{x:Static props:Resources.Col_PartName}" Binding="{Binding PartName}" Width="1.8*"/>
+                                    <DataGridTextColumn Header="{x:Static props:Resources.Col_Kind}" Binding="{Binding Kind}" Width="90"/>
+                                    <DataGridTextColumn Header="{x:Static props:Resources.Col_Qty}" Binding="{Binding Quantity}" Width="60"/>
+                                    <DataGridTextColumn Header="{x:Static props:Resources.Col_UnitMass}" Binding="{Binding UnitMassKg, StringFormat=F3}" Width="110"/>
+                                    <DataGridTextColumn Header="{x:Static props:Resources.Col_TotalMass}" Binding="{Binding TotalMassKg, StringFormat=F3}" Width="110"/>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </StackPanel>
+                    </Border>
+                </TabItem>
+
+                <!-- TAB 3: ASYNC PARALLEL STRESS ANALYSIS -->
+                <TabItem Header="{x:Static props:Resources.TabHeader_Analysis}" Visibility="Collapsed">
+                    <Border Style="{StaticResource CardStyle}">
+                        <StackPanel>
+                            <DockPanel Margin="0,0,0,12">
+                                <StackPanel>
+                                    <TextBlock Text="{x:Static props:Resources.Analysis_Title}" FontSize="20" FontWeight="Bold"/>
+                                    <TextBlock Text="{Binding AnalysisSummary}" Foreground="{StaticResource TextSecondaryBrush}"/>
+                                </StackPanel>
+                                <Button Content="{x:Static props:Resources.Btn_RunParallelAnalysis}" Style="{StaticResource PrimaryPillButtonStyle}" Command="{Binding RunParallelAnalysisCommand}" HorizontalAlignment="Right"/>
+                            </DockPanel>
+
+                            <DataGrid ItemsSource="{Binding AnalysisRows}" AutoGenerateColumns="False" IsReadOnly="True" MinHeight="360">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="{x:Static props:Resources.Col_StepName}" Binding="{Binding Name}" Width="2*"/>
+                                    <DataGridTextColumn Header="{x:Static props:Resources.Col_Diameter}" Binding="{Binding DiameterMm, StringFormat=F1}" Width="*"/>
+                                    <DataGridTextColumn Header="{x:Static props:Resources.Col_MinRequired}" Binding="{Binding RequiredDiameterMm, StringFormat=F2}" Width="*"/>
+                                    <DataGridTextColumn Header="{x:Static props:Resources.Col_ShearStress}" Binding="{Binding ActualShearStressMpa, StringFormat=F2}" Width="*"/>
+                                    <DataGridTextColumn Header="{x:Static props:Resources.Col_VonMises}" Binding="{Binding CombinedVonMisesMpa, StringFormat=F2}" Width="*"/>
+                                    <DataGridTextColumn Header="{x:Static props:Resources.Col_SafetyFactor}" Binding="{Binding SafetyFactor, StringFormat=F2}" Width="*"/>
+                                    <DataGridCheckBoxColumn Header="{x:Static props:Resources.Col_Passed}" Binding="{Binding Passed}" Width="80"/>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </StackPanel>
+                    </Border>
+                </TabItem>
+
+                <!-- TAB 4: PROJECT & STORAGE (EF CORE SQLITE + ATOMIC JSON) -->
+                <TabItem Header="{x:Static props:Resources.TabHeader_Storage}" Visibility="Collapsed">
+                    <Border Style="{StaticResource CardStyle}">
+                        <StackPanel MaxWidth="760" HorizontalAlignment="Left">
+                            <TextBlock Text="{x:Static props:Resources.Storage_Title}" FontSize="20" FontWeight="Bold" Margin="0,0,0,6"/>
+                            <TextBlock Text="{x:Static props:Resources.Storage_Subtitle}" Foreground="{StaticResource TextSecondaryBrush}" TextWrapping="Wrap" Margin="0,0,0,14"/>
+
+                            <TextBlock Text="{x:Static props:Resources.Label_ProjectName}" FontWeight="SemiBold"/>
+                            <TextBox Text="{Binding Project.Name, UpdateSourceTrigger=PropertyChanged}"/>
+
+                            <TextBlock Text="{x:Static props:Resources.Label_Author}" FontWeight="SemiBold"/>
+                            <TextBox Text="{Binding Project.Author, UpdateSourceTrigger=PropertyChanged}"/>
+
+                            <WrapPanel Margin="0,12">
+                                <Button Content="{x:Static props:Resources.Btn_NewBlankProject}" Style="{StaticResource PrimaryPillButtonStyle}" Command="{Binding NewBlankProjectCommand}"/>
+                                <Button Content="{x:Static props:Resources.Btn_NewDemoProject}" Style="{StaticResource PillButtonStyle}" Command="{Binding NewProjectCommand}"/>
+                                <Button Content="{x:Static props:Resources.Btn_SaveJson}" Style="{StaticResource PillButtonStyle}" Command="{Binding SaveJsonCommand}"/>
+                                <Button Content="{x:Static props:Resources.Btn_OpenJson}" Style="{StaticResource PillButtonStyle}" Command="{Binding LoadJsonCommand}"/>
+                                <Button Content="{x:Static props:Resources.Btn_SaveDb}" Style="{StaticResource PrimaryPillButtonStyle}" Command="{Binding SaveDatabaseCommand}"/>
+                                <Button Content="{x:Static props:Resources.Btn_LoadDb}" Style="{StaticResource PillButtonStyle}" Command="{Binding LoadDatabaseCommand}"/>
+                            </WrapPanel>
+
+                            <TextBlock Text="{Binding StoragePath}" Foreground="{StaticResource TextSecondaryBrush}" TextWrapping="Wrap" Margin="0,6"/>
+                        </StackPanel>
+                    </Border>
+                </TabItem>
+            </TabControl>
+        </Grid>
+    </DockPanel>
+</Window>
