@@ -41,9 +41,32 @@ public sealed class EfCoreProjectStorage(IDbContextFactory<MechForgeDbContext> d
                 .Select(f => new { f.CadExport!.ShaftPartId, f.PartFileBinary })
                 .ToDictionaryAsync(x => x.ShaftPartId, x => x.PartFileBinary, cancellationToken);
 
-            var existingProject = await db.Projects.FirstOrDefaultAsync(p => p.Id == project.Id, cancellationToken);
+            var existingProject = await db.Projects
+             .Include(p => p.Connections)
+             .Include(p => p.Mechanisms)
+                 .ThenInclude(m => m.Assemblies)
+                     .ThenInclude(a => a.Parts)
+             .FirstOrDefaultAsync(p => p.Id == project.Id, cancellationToken);
             if (existingProject is not null)
             {
+                var existingShaftIds = existingProject.Mechanisms
+                    .SelectMany(m => m.Assemblies)
+                    .SelectMany(a => a.Parts)
+                    .OfType<ShaftPartEntity>()
+                    .Select(s => s.Id)
+                    .ToList();
+
+                if (existingShaftIds.Count > 0)
+                {
+                    await db.ShaftSteps
+                        .Where(s => existingShaftIds.Contains(s.ShaftPartId))
+                        .ExecuteDeleteAsync(cancellationToken);
+
+                    await db.CadExports
+                        .Where(c => existingShaftIds.Contains(c.ShaftPartId))
+                        .ExecuteDeleteAsync(cancellationToken);
+                }
+
                 db.Projects.Remove(existingProject);
                 await db.SaveChangesAsync(cancellationToken);
             }
@@ -140,23 +163,27 @@ public sealed class EfCoreProjectStorage(IDbContextFactory<MechForgeDbContext> d
                 GearRatio = c.GearRatio,
                 Efficiency = c.Efficiency
             }).ToList(),
-            Mechanisms = entity.Mechanisms.Select(m => new Mechanism
-            {
-                Id = m.Id,
-                Name = m.Name,
-                Code = m.Code,
-                Description = m.Description,
-                InputPowerKw = m.InputPowerKw,
-                InputRpm = m.InputRpm,
-                Assemblies = m.Assemblies.Select(a => new SubAssembly
+            Mechanisms = entity.Mechanisms
+                .OrderBy(m => m.Code)
+                .Select(m => new Mechanism
                 {
-                    Id = a.Id,
-                    Name = a.Name,
-                    Code = a.Code,
-                    Description = a.Description,
-                    Parts = a.Parts.Select(p => MapPartToDomain(p, stepsByShaft, cadExports)).ToList()
+                    Id = m.Id,
+                    Name = m.Name,
+                    Code = m.Code,
+                    Description = m.Description,
+                    InputPowerKw = m.InputPowerKw,
+                    InputRpm = m.InputRpm,
+                    Assemblies = m.Assemblies
+                        .OrderBy(a => a.Code)
+                        .Select(a => new SubAssembly
+                        {
+                            Id = a.Id,
+                            Name = a.Name,
+                            Code = a.Code,
+                            Description = a.Description,
+                            Parts = a.Parts.Select(p => MapPartToDomain(p, stepsByShaft, cadExports)).ToList()
+                        }).ToList()
                 }).ToList()
-            }).ToList()
         };
 
         return ProjectDto.FromDomain(domain);
@@ -180,8 +207,8 @@ public sealed class EfCoreProjectStorage(IDbContextFactory<MechForgeDbContext> d
         return new ProjectEntity
         {
             Id = project.Id,
-            Name = project.Name,
-            Author = project.Author,
+            Name = project.Name ?? string.Empty,
+            Author = project.Author ?? string.Empty,
             CreatedAt = project.CreatedAt,
             ModifiedAt = project.ModifiedAt,
             Connections = project.Connections.Select(c => new MechanismConnectionEntity
@@ -198,18 +225,18 @@ public sealed class EfCoreProjectStorage(IDbContextFactory<MechForgeDbContext> d
             {
                 Id = m.Id,
                 ProjectId = project.Id,
-                Name = m.Name,
-                Code = m.Code,
-                Description = m.Description,
+                Name = m.Name ?? string.Empty,
+                Code = m.Code ?? string.Empty,
+                Description = m.Description ?? string.Empty,
                 InputPowerKw = m.InputPowerKw,
                 InputRpm = m.InputRpm,
                 Assemblies = m.Assemblies.Select(a => new SubAssemblyEntity
                 {
                     Id = a.Id,
                     MechanismId = m.Id,
-                    Name = a.Name,
-                    Code = a.Code,
-                    Description = a.Description,
+                    Name = a.Name ?? string.Empty,
+                    Code = a.Code ?? string.Empty,
+                    Description = a.Description ?? string.Empty,
                     Parts = a.Parts.Select(p => MapPartToEntity(p, a.Id, existingBlobs)).ToList()
                 }).ToList()
             }).ToList()
@@ -225,9 +252,9 @@ public sealed class EfCoreProjectStorage(IDbContextFactory<MechForgeDbContext> d
             {
                 Id = shaft.Id,
                 SubAssemblyId = subAssemblyId,
-                Name = shaft.Name,
-                PartNumber = shaft.PartNumber,
-                Description = shaft.Description,
+                Name = shaft.Name ?? string.Empty,
+                PartNumber = shaft.PartNumber ?? string.Empty,
+                Description = shaft.Description ?? string.Empty,
                 Quantity = shaft.Quantity,
                 UnitMassKg = shaft.UnitMassKg,
                 MaterialCode = shaft.Material.Code,
@@ -296,9 +323,9 @@ public sealed class EfCoreProjectStorage(IDbContextFactory<MechForgeDbContext> d
         {
             Id = std.Id,
             SubAssemblyId = subAssemblyId,
-            Name = std.Name,
-            PartNumber = std.PartNumber,
-            Description = std.Description,
+            Name = std.Name ?? string.Empty,
+            PartNumber = std.PartNumber ?? string.Empty,
+            Description = std.Description ?? string.Empty,
             Quantity = std.Quantity,
             UnitMassKg = std.UnitMassKg,
             ComponentKind = std.ComponentKind.ToString(),
@@ -313,7 +340,7 @@ public sealed class EfCoreProjectStorage(IDbContextFactory<MechForgeDbContext> d
         {
             Id = kw.Id,
             StepId = stepId,
-            SwFeatureName = kw.SwFeatureName,
+            SwFeatureName = kw.SwFeatureName ?? string.Empty,
             WidthMm = kw.WidthMm,
             HeightMm = kw.HeightMm,
             ShaftDepthMm = kw.ShaftDepthMm,
@@ -324,7 +351,7 @@ public sealed class EfCoreProjectStorage(IDbContextFactory<MechForgeDbContext> d
         {
             Id = ch.Id,
             StepId = stepId,
-            SwFeatureName = ch.SwFeatureName,
+            SwFeatureName = ch.SwFeatureName ?? string.Empty,
             SizeMm = ch.SizeMm,
             AngleDegrees = ch.AngleDegrees,
             Side = ch.Side.ToString()
@@ -333,7 +360,7 @@ public sealed class EfCoreProjectStorage(IDbContextFactory<MechForgeDbContext> d
         {
             Id = fl.Id,
             StepId = stepId,
-            SwFeatureName = fl.SwFeatureName,
+            SwFeatureName = fl.SwFeatureName ?? string.Empty,
             RadiusMm = fl.RadiusMm,
             Side = fl.Side.ToString()
         },

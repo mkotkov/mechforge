@@ -15,7 +15,7 @@ public sealed class SubAssembly
 
     public double TotalMassKg => Math.Round(Parts.Sum(p => p.TotalMassKg), 3);
 
-    public string Description { get; set; }
+    public string Description { get; set; } = string.Empty;
 
     public void AddPart(Part part)
     {
@@ -33,15 +33,35 @@ public sealed class SubAssembly
         foreach (var bearing in bearings)
         {
             double bore = bearing.MatingBoreDiameterMm!.Value;
-            bool matchesStep = shaft.Steps.Any(s =>
-                s.Purpose == StepPurpose.Bearing && Math.Abs(s.DiameterMm - bore) <= 1e-3);
+            var matchingIndices = shaft.Steps
+                .Select((s, idx) => (Step: s, Index: idx))
+                .Where(x => x.Step.Purpose == StepPurpose.Bearing && Math.Abs(x.Step.DiameterMm - bore) <= 1e-3)
+                .Select(x => x.Index)
+                .ToList();
 
-            if (!matchesStep)
+            if (matchingIndices.Count == 0)
             {
                 issues.Add(new ValidationIssue(
-                    ValidationSeverity.Warning,
+                    ValidationSeverity.Error,
                     "ASSEMBLY_PART_UNMOUNTABLE",
                     $"{bearing.Name} (bore Ø{bore:0.#} mm) does not match any Bearing step on '{shaft.Name}'.",
+                    bearing.Id));
+                continue;
+            }
+
+            bool hasMountableSeat = matchingIndices.Any(idx =>
+            {
+                bool clearFromLeft = shaft.Steps.Take(idx).All(s => s.DiameterMm <= bore + 1e-3);
+                bool clearFromRight = shaft.Steps.Skip(idx + 1).All(s => s.DiameterMm <= bore + 1e-3);
+                return clearFromLeft || clearFromRight;
+            });
+
+            if (!hasMountableSeat)
+            {
+                issues.Add(new ValidationIssue(
+                    ValidationSeverity.Error,
+                    "ASSEMBLY_PART_UNMOUNTABLE",
+                    $"{bearing.Name} (bore Ø{bore:0.#} mm) cannot be mounted onto '{shaft.Name}' because larger-diameter steps block both ends.",
                     bearing.Id));
             }
         }

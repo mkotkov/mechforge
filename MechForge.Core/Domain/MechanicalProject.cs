@@ -174,8 +174,8 @@ public sealed class MechanicalProject
         {
             SourceMechanismId = motorMech.Id,
             TargetMechanismId = gearboxMech.Id,
-            Type = ConnectionType.Coupling,
-            GearRatio = 1.0,
+            Type = ConnectionType.BeltDrive,
+            GearRatio = 1.8,
             Efficiency = 0.99
         });
 

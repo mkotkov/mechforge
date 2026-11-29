@@ -57,7 +57,7 @@ public sealed class KeywayFeature : ShaftFeatureBase
         else if (Math.Abs(WidthMm - standard.WidthMm) > 1e-3 || Math.Abs(ShaftDepthMm - standard.ShaftDepthMm) > 1e-3)
         {
             list.Add(new ValidationIssue(
-                ValidationSeverity.Warning,
+                ValidationSeverity.Error,
                 Resources.ValCode_KeywayNonStandardSize,
                 string.Format(
                     Resources.ValFmt_KeywayNonStandardSize,

@@ -1,10 +1,11 @@
-using MechForge.Tests.Properties;
 using MechForge.Core.Analysis;
 using MechForge.Core.Domain;
 using MechForge.Core.Domain.Features;
 using MechForge.Core.ValueObjects;
+using MechForge.Tests.Properties;
 using Xunit;
-
+using FilletSide = MechForge.Core.Domain.Features.FilletSide;
+using ValidationSeverity = MechForge.Core.Analysis.ValidationSeverity;
 namespace MechForge.Tests;
 
 public sealed class EngineeringAndValidationTests

@@ -773,7 +773,8 @@ public partial class MainViewModel : ObservableObject
         }
         catch (Exception ex)
         {
-            StatusMessage = string.Format(Resources.StatusFmt_DbSaveFailed, ex.Message);
+            var details = ex.InnerException?.Message ?? ex.Message;
+            StatusMessage = string.Format(Resources.StatusFmt_DbSaveFailed, details);
         }
     }
 
