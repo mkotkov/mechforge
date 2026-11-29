@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true" msdata:UseCurrentLocale="true">
+      <xsd:complexType>
+        <xsd:choice minOccurs="0" maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="SqliteInMemoryConnection" xml:space="preserve">
+    <value>Data Source=:memory:</value>
+  </data>
+  <data name="Fmt_TempTestJson" xml:space="preserve">
+    <value>mechforge_test_{0:N}.json</value>
+  </data>
+  <data name="TestAsm_GearboxNode" xml:space="preserve">
+    <value>Gearbox Node</value>
+  </data>
+  <data name="TestStep_LargeShoulder" xml:space="preserve">
+    <value>Large shoulder</value>
+  </data>
+  <data name="TestStep_TrappedBearing" xml:space="preserve">
+    <value>Trapped bearing</value>
+  </data>
+  <data name="TestStep_LargeGear" xml:space="preserve">
+    <value>Large gear</value>
+  </data>
+  <data name="TestShaft_Faulty" xml:space="preserve">
+    <value>FaultyShaft</value>
+  </data>
+  <data name="TestPart_Bearing6206" xml:space="preserve">
+    <value>Bearing 6206</value>
+  </data>
+  <data name="ValCode_MinTorqueDiameter" xml:space="preserve">
+    <value>MIN_TORQUE_DIAMETER</value>
+  </data>
+  <data name="ValCode_FilletExceedsShoulder" xml:space="preserve">
+    <value>FILLET_EXCEEDS_SHOULDER</value>
+  </data>
+  <data name="ValCode_KeywayNonStandardSize" xml:space="preserve">
+    <value>KEYWAY_NON_STANDARD_SIZE</value>
+  </data>
+  <data name="ValCode_KeywayExceedsStepLength" xml:space="preserve">
+    <value>KEYWAY_EXCEEDS_STEP_LENGTH</value>
+  </data>
+  <data name="ValCode_AssemblyPartUnmountable" xml:space="preserve">
+    <value>ASSEMBLY_PART_UNMOUNTABLE</value>
+  </data>
+</root>
