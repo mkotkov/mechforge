@@ -1,0 +1,723 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AppTitle" xml:space="preserve">
+    <value>MechForge — Engineering PDM &amp; CAD Automation</value>
+  </data>
+  <data name="AppMonogram" xml:space="preserve">
+    <value>MF</value>
+  </data>
+  <data name="AppBrand" xml:space="preserve">
+    <value>MechForge</value>
+  </data>
+  <data name="Tab_ShaftEditor" xml:space="preserve">
+    <value>Shaft Editor</value>
+  </data>
+  <data name="Tab_Mechanisms" xml:space="preserve">
+    <value>Mechanisms &amp; Links</value>
+  </data>
+  <data name="Tab_Bom" xml:space="preserve">
+    <value>Assembly &amp; BOM</value>
+  </data>
+  <data name="Tab_Analysis" xml:space="preserve">
+    <value>Stress Analysis</value>
+  </data>
+  <data name="Tab_Storage" xml:space="preserve">
+    <value>Project &amp; Storage</value>
+  </data>
+  <data name="TabHeader_Mechanisms" xml:space="preserve">
+    <value>Mechanisms</value>
+  </data>
+  <data name="TabHeader_Bom" xml:space="preserve">
+    <value>BOM</value>
+  </data>
+  <data name="TabHeader_Analysis" xml:space="preserve">
+    <value>Analysis</value>
+  </data>
+  <data name="TabHeader_Storage" xml:space="preserve">
+    <value>Storage</value>
+  </data>
+  <data name="Btn_BuildInSolidWorks" xml:space="preserve">
+    <value>Build in SolidWorks</value>
+  </data>
+  <data name="Fallback_NoShaftSelected" xml:space="preserve">
+    <value>No Shaft Selected</value>
+  </data>
+  <data name="Fallback_Mechanism" xml:space="preserve">
+    <value>Mechanism</value>
+  </data>
+  <data name="Kpi_ShaftMass" xml:space="preserve">
+    <value>Shaft Mass: </value>
+  </data>
+  <data name="Kpi_Torque" xml:space="preserve">
+    <value>Torque: </value>
+  </data>
+  <data name="Kpi_NodeMass" xml:space="preserve">
+    <value>Node Mass: </value>
+  </data>
+  <data name="Kpi_ErrorsWarnings" xml:space="preserve">
+    <value>Errors / Warnings: </value>
+  </data>
+  <data name="Btn_Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="Tree_Title" xml:space="preserve">
+    <value>Product BOM Tree</value>
+  </data>
+  <data name="Tree_Subtitle" xml:space="preserve">
+    <value>Mechanism → Sub-Assembly → Part</value>
+  </data>
+  <data name="Tree_SearchTooltip" xml:space="preserve">
+    <value>Filter mechanisms, nodes, or parts</value>
+  </data>
+  <data name="Btn_AddMechanism" xml:space="preserve">
+    <value>+ Mechanism</value>
+  </data>
+  <data name="Btn_AddSubAssembly" xml:space="preserve">
+    <value>+ Sub-Assembly</value>
+  </data>
+  <data name="Btn_AddShaft" xml:space="preserve">
+    <value>+ Shaft</value>
+  </data>
+  <data name="Btn_AddBearing" xml:space="preserve">
+    <value>+ Bearing</value>
+  </data>
+  <data name="Btn_DeleteSelected" xml:space="preserve">
+    <value>Delete Selected</value>
+  </data>
+  <data name="Tree_QuickTemplates" xml:space="preserve">
+    <value>Quick Shaft Templates:</value>
+  </data>
+  <data name="Btn_TemplateInput" xml:space="preserve">
+    <value>Input</value>
+  </data>
+  <data name="Btn_TemplateMiddle" xml:space="preserve">
+    <value>Middle</value>
+  </data>
+  <data name="Btn_TemplateOutput" xml:space="preserve">
+    <value>Output</value>
+  </data>
+  <data name="Zoom_In" xml:space="preserve">
+    <value>+</value>
+  </data>
+  <data name="Zoom_Out" xml:space="preserve">
+    <value>−</value>
+  </data>
+  <data name="Zoom_Reset" xml:space="preserve">
+    <value>1:1</value>
+  </data>
+  <data name="Label_ShaftName" xml:space="preserve">
+    <value>Shaft Name</value>
+  </data>
+  <data name="Label_Material" xml:space="preserve">
+    <value>Material &amp; Allowable [τ]</value>
+  </data>
+  <data name="Label_Torque" xml:space="preserve">
+    <value>Torque T (N·m)</value>
+  </data>
+  <data name="Label_Bending" xml:space="preserve">
+    <value>Bending Mb (N·m)</value>
+  </data>
+  <data name="Section_SteppedGeometry" xml:space="preserve">
+    <value>Stepped Shaft Geometry</value>
+  </data>
+  <data name="Btn_AddStep" xml:space="preserve">
+    <value>+ Step</value>
+  </data>
+  <data name="Btn_RemoveStep" xml:space="preserve">
+    <value>Remove</value>
+  </data>
+  <data name="Btn_MoveUp" xml:space="preserve">
+    <value>↑</value>
+  </data>
+  <data name="Btn_MoveDown" xml:space="preserve">
+    <value>↓</value>
+  </data>
+  <data name="Btn_ValidateCalculate" xml:space="preserve">
+    <value>Validate &amp; Calculate</value>
+  </data>
+  <data name="Col_Index" xml:space="preserve">
+    <value>#</value>
+  </data>
+  <data name="Col_StepName" xml:space="preserve">
+    <value>Step Name</value>
+  </data>
+  <data name="Col_Diameter" xml:space="preserve">
+    <value>Diameter (mm)</value>
+  </data>
+  <data name="Col_Length" xml:space="preserve">
+    <value>Length (mm)</value>
+  </data>
+  <data name="Col_Purpose" xml:space="preserve">
+    <value>Purpose</value>
+  </data>
+  <data name="Fallback_StepFeatures" xml:space="preserve">
+    <value>Step Features</value>
+  </data>
+  <data name="Btn_AddKeyway" xml:space="preserve">
+    <value>+ DIN Keyway</value>
+  </data>
+  <data name="Btn_AddChamfer" xml:space="preserve">
+    <value>+ Chamfer</value>
+  </data>
+  <data name="Btn_AddFillet" xml:space="preserve">
+    <value>+ Fillet</value>
+  </data>
+  <data name="Btn_DeleteFeature" xml:space="preserve">
+    <value>Delete Feature</value>
+  </data>
+  <data name="Section_Validation" xml:space="preserve">
+    <value>Engineering Validation</value>
+  </data>
+  <data name="Section_SwMassProperty" xml:space="preserve">
+    <value>SolidWorks IMassProperty</value>
+  </data>
+  <data name="Label_Mass" xml:space="preserve">
+    <value>Mass:</value>
+  </data>
+  <data name="Label_Volume" xml:space="preserve">
+    <value>Volume:</value>
+  </data>
+  <data name="Label_CenterOfMass" xml:space="preserve">
+    <value>Center of Mass:</value>
+  </data>
+  <data name="Label_AxialInertia" xml:space="preserve">
+    <value>Axial Inertia:</value>
+  </data>
+  <data name="Btn_DownloadSldprt" xml:space="preserve">
+    <value>Download .SLDPRT</value>
+  </data>
+  <data name="Mech_Title" xml:space="preserve">
+    <value>Mechanisms &amp; Kinematic Power Graph</value>
+  </data>
+  <data name="Mech_Subtitle" xml:space="preserve">
+    <value>Define drive mechanisms, gear ratios (i), efficiencies (η), and propagate torque across shafts.</value>
+  </data>
+  <data name="Btn_AddKinematicLink" xml:space="preserve">
+    <value>+ Kinematic Link</value>
+  </data>
+  <data name="Btn_PropagateTorques" xml:space="preserve">
+    <value>Propagate Torques (T₂ = T₁·i·η)</value>
+  </data>
+  <data name="Col_Code" xml:space="preserve">
+    <value>Code</value>
+  </data>
+  <data name="Col_Mechanism" xml:space="preserve">
+    <value>Mechanism</value>
+  </data>
+  <data name="Col_Nodes" xml:space="preserve">
+    <value>Nodes</value>
+  </data>
+  <data name="Col_Parts" xml:space="preserve">
+    <value>Parts</value>
+  </data>
+  <data name="Col_Power" xml:space="preserve">
+    <value>Power (kW)</value>
+  </data>
+  <data name="Col_InputTorque" xml:space="preserve">
+    <value>Input Torque (N·m)</value>
+  </data>
+  <data name="Col_TotalMass" xml:space="preserve">
+    <value>Total Mass (kg)</value>
+  </data>
+  <data name="Section_KinematicLinks" xml:space="preserve">
+    <value>Kinematic Links Between Mechanisms</value>
+  </data>
+  <data name="Col_ConnectionType" xml:space="preserve">
+    <value>Connection Type</value>
+  </data>
+  <data name="Col_GearRatio" xml:space="preserve">
+    <value>Gear Ratio (i)</value>
+  </data>
+  <data name="Col_Efficiency" xml:space="preserve">
+    <value>Efficiency (η)</value>
+  </data>
+  <data name="Bom_Title" xml:space="preserve">
+    <value>Bill of Materials (Project → Mechanism → Sub-Assembly → Part)</value>
+  </data>
+  <data name="Btn_RefreshBom" xml:space="preserve">
+    <value>Refresh BOM</value>
+  </data>
+  <data name="Btn_ExportBomCsv" xml:space="preserve">
+    <value>Export BOM CSV</value>
+  </data>
+  <data name="Col_SubAssembly" xml:space="preserve">
+    <value>Sub-Assembly</value>
+  </data>
+  <data name="Col_PartNo" xml:space="preserve">
+    <value>Part No.</value>
+  </data>
+  <data name="Col_PartName" xml:space="preserve">
+    <value>Part Name</value>
+  </data>
+  <data name="Col_Kind" xml:space="preserve">
+    <value>Kind</value>
+  </data>
+  <data name="Col_Qty" xml:space="preserve">
+    <value>Qty</value>
+  </data>
+  <data name="Col_UnitMass" xml:space="preserve">
+    <value>Unit Mass (kg)</value>
+  </data>
+  <data name="Analysis_Title" xml:space="preserve">
+    <value>Torsional &amp; Combined Stress Analysis</value>
+  </data>
+  <data name="Btn_RunParallelAnalysis" xml:space="preserve">
+    <value>Run Parallel Analysis (All Shafts)</value>
+  </data>
+  <data name="Col_MinRequired" xml:space="preserve">
+    <value>Min Required (mm)</value>
+  </data>
+  <data name="Col_ShearStress" xml:space="preserve">
+    <value>Shear τ (MPa)</value>
+  </data>
+  <data name="Col_VonMises" xml:space="preserve">
+    <value>Von Mises σ (MPa)</value>
+  </data>
+  <data name="Col_SafetyFactor" xml:space="preserve">
+    <value>Safety Factor</value>
+  </data>
+  <data name="Col_Passed" xml:space="preserve">
+    <value>Passed</value>
+  </data>
+  <data name="Storage_Title" xml:space="preserve">
+    <value>Project Persistence (Normalized EF Core SQLite &amp; Atomic JSON)</value>
+  </data>
+  <data name="Storage_Subtitle" xml:space="preserve">
+    <value>Database schema splits CadExports, CadMassProperties, and CadFiles (BLOB) so .SLDPRT binaries load lazily.</value>
+  </data>
+  <data name="Label_ProjectName" xml:space="preserve">
+    <value>Project Name</value>
+  </data>
+  <data name="Label_Author" xml:space="preserve">
+    <value>Author</value>
+  </data>
+  <data name="Btn_NewBlankProject" xml:space="preserve">
+    <value>New Blank Project</value>
+  </data>
+  <data name="Btn_NewDemoProject" xml:space="preserve">
+    <value>New Demo Drive System</value>
+  </data>
+  <data name="Btn_SaveJson" xml:space="preserve">
+    <value>Save JSON</value>
+  </data>
+  <data name="Btn_OpenJson" xml:space="preserve">
+    <value>Open JSON</value>
+  </data>
+  <data name="Btn_SaveDb" xml:space="preserve">
+    <value>Save to SQLite DB</value>
+  </data>
+  <data name="Btn_LoadDb" xml:space="preserve">
+    <value>Load Latest from SQLite DB</value>
+  </data>
+  <data name="Blueprint_EmptyPrompt" xml:space="preserve">
+    <value>Select or add shaft steps to render 2D engineering blueprint</value>
+  </data>
+  <data name="Fmt_BlueprintStepLabel" xml:space="preserve">
+    <value>#{0} Ø{1:0.#}</value>
+  </data>
+  <data name="Fmt_BlueprintStepLength" xml:space="preserve">
+    <value>{0:0.#}</value>
+  </data>
+  <data name="Fmt_BlueprintTotalLength" xml:space="preserve">
+    <value>Total L = {0:0.#} mm</value>
+  </data>
+  <data name="Font_BlueprintFamily" xml:space="preserve">
+    <value>Segoe UI</value>
+  </data>
+  <data name="AppDataFolderName" xml:space="preserve">
+    <value>MechForge</value>
+  </data>
+  <data name="DbFileName" xml:space="preserve">
+    <value>mechforge.db</value>
+  </data>
+  <data name="Fmt_SqliteConnectionString" xml:space="preserve">
+    <value>Data Source={0}</value>
+  </data>
+  <data name="Sql_CheckCadFilesTable" xml:space="preserve">
+    <value>SELECT COUNT(*) FROM sqlite_master WHERE type='table' AND name='CadFiles';</value>
+  </data>
+  <data name="DbBackupSuffix" xml:space="preserve">
+    <value>.bak</value>
+  </data>
+  <data name="Status_CreatedFromTemplate" xml:space="preserve">
+    <value>Created shaft from template: '{0}'.</value>
+  </data>
+  <data name="Status_DeletedLink" xml:space="preserve">
+    <value>Deleted kinematic link.</value>
+  </data>
+  <data name="Status_Ready" xml:space="preserve">
+    <value>Ready. Select a shaft or mechanism in the Product BOM Tree.</value>
+  </data>
+  <data name="Status_NoAnalysisYet" xml:space="preserve">
+    <value>No stress analysis run yet.</value>
+  </data>
+  <data name="Status_NotSavedYet" xml:space="preserve">
+    <value>Not saved to disk yet.</value>
+  </data>
+  <data name="Status_NotGeneratedYet" xml:space="preserve">
+    <value>Not generated yet</value>
+  </data>
+  <data name="Status_NotGeneratedInCad" xml:space="preserve">
+    <value>Not generated in CAD yet</value>
+  </data>
+  <data name="Dash" xml:space="preserve">
+    <value>—</value>
+  </data>
+  <data name="Fmt_MassEst" xml:space="preserve">
+    <value>{0:0.###} kg (est.)</value>
+  </data>
+  <data name="Fmt_MassKg" xml:space="preserve">
+    <value>{0:0.###} kg</value>
+  </data>
+  <data name="Fmt_VolumeMm3" xml:space="preserve">
+    <value>{0:N0} mm³</value>
+  </data>
+  <data name="Fmt_ComX" xml:space="preserve">
+    <value>X: {0:0.##} mm</value>
+  </data>
+  <data name="Fmt_Inertia" xml:space="preserve">
+    <value>Ixx: {0:0.######} kg·m²</value>
+  </data>
+  <data name="Fmt_CadRebuild" xml:space="preserve">
+    <value>{0} · Status: {1}</value>
+  </data>
+  <data name="Fmt_TotalLength" xml:space="preserve">
+    <value>Total Length: {0:0.#} mm</value>
+  </data>
+  <data name="Fmt_StepFeatures" xml:space="preserve">
+    <value>Step Features: {0}</value>
+  </data>
+  <data name="Fmt_TotalProjectMass" xml:space="preserve">
+    <value>Total Project Mass: {0:0.###} kg</value>
+  </data>
+  <data name="Fmt_TorqueNm" xml:space="preserve">
+    <value>{0:0.#} N·m</value>
+  </data>
+  <data name="Fmt_NodeMassKg" xml:space="preserve">
+    <value>{0:0.##} kg</value>
+  </data>
+  <data name="Status_DemoLoaded" xml:space="preserve">
+    <value>Loaded demo Conveyor Drive System KP-200.</value>
+  </data>
+  <data name="Storage_NewDemo" xml:space="preserve">
+    <value>New demo project.</value>
+  </data>
+  <data name="Status_BlankCreated" xml:space="preserve">
+    <value>Created blank project. Add a mechanism, sub-assembly, or shaft to begin.</value>
+  </data>
+  <data name="Storage_NewBlank" xml:space="preserve">
+    <value>New blank project (unsaved).</value>
+  </data>
+  <data name="Default_BlankProjectName" xml:space="preserve">
+    <value>New Project</value>
+  </data>
+  <data name="Status_SelectNodeToDelete" xml:space="preserve">
+    <value>Select a mechanism, sub-assembly, part, or kinematic link in the tree to delete.</value>
+  </data>
+  <data name="StatusFmt_DeletedMechanism" xml:space="preserve">
+    <value>Deleted mechanism '{0}'.</value>
+  </data>
+  <data name="StatusFmt_DeletedAssembly" xml:space="preserve">
+    <value>Deleted sub-assembly '{0}'.</value>
+  </data>
+  <data name="StatusFmt_DeletedPart" xml:space="preserve">
+    <value>Deleted part '{0}'.</value>
+  </data>
+  <data name="StatusFmt_DeletedLink" xml:space="preserve">
+    <value>Deleted kinematic link.</value>
+  </data>
+  <data name="Status_CannotDelete" xml:space="preserve">
+    <value>Selected item cannot be deleted from the project tree.</value>
+  </data>
+  <data name="Fmt_MechanismName" xml:space="preserve">
+    <value>Mechanism #{0}</value>
+  </data>
+  <data name="Fmt_MechanismCode" xml:space="preserve">
+    <value>M-{0:00}</value>
+  </data>
+  <data name="StatusFmt_AddedMechanism" xml:space="preserve">
+    <value>Added mechanism '{0}'.</value>
+  </data>
+  <data name="Fmt_AssemblyName" xml:space="preserve">
+    <value>Shaft Sub-Assembly #{0}</value>
+  </data>
+  <data name="Fmt_AssemblyCode" xml:space="preserve">
+    <value>SA-{0:00}</value>
+  </data>
+  <data name="StatusFmt_AddedAssembly" xml:space="preserve">
+    <value>Added sub-assembly '{0}' to '{1}'.</value>
+  </data>
+  <data name="Fmt_BearingName" xml:space="preserve">
+    <value>Ball Bearing Ø{0:0.#} mm</value>
+  </data>
+  <data name="Fmt_BearingCode" xml:space="preserve">
+    <value>BR-{0:0.#}</value>
+  </data>
+  <data name="StatusFmt_AddedBearing" xml:space="preserve">
+    <value>Added '{0}' to '{1}'.</value>
+  </data>
+  <data name="Fmt_ShaftName" xml:space="preserve">
+    <value>Shaft #{0}</value>
+  </data>
+  <data name="StatusFmt_AddedShaft" xml:space="preserve">
+    <value>Added parametric shaft '{0}' to '{1}'.</value>
+  </data>
+  <data name="StatusFmt_CreatedFromTemplate" xml:space="preserve">
+    <value>Created shaft from template: '{0}'.</value>
+  </data>
+  <data name="Status_NeedTwoMechanisms" xml:space="preserve">
+    <value>Add at least two mechanisms to create a kinematic link.</value>
+  </data>
+  <data name="StatusFmt_AddedLink" xml:space="preserve">
+    <value>Added kinematic connection '{0}' → '{1}'.</value>
+  </data>
+  <data name="StatusFmt_PropagatedTorques" xml:space="preserve">
+    <value>Kinematic propagation updated torque on {0} target shaft(s).</value>
+  </data>
+  <data name="Status_NoTargetShafts" xml:space="preserve">
+    <value>No connected target shafts to update.</value>
+  </data>
+  <data name="Fmt_StepName" xml:space="preserve">
+    <value>Step #{0}</value>
+  </data>
+  <data name="StatusFmt_AddedKeyway" xml:space="preserve">
+    <value>Added DIN 6885 keyway ({0}×{1} mm) to '{2}'.</value>
+  </data>
+  <data name="StatusFmt_AddedChamfer" xml:space="preserve">
+    <value>Added 1.5×45° chamfer to '{0}'.</value>
+  </data>
+  <data name="StatusFmt_AddedFillet" xml:space="preserve">
+    <value>Added R1.5 mm stress-relief fillet to '{0}'.</value>
+  </data>
+  <data name="Fmt_AnalysisSummary" xml:space="preserve">
+    <value>Min torsional diameter: Ø{0:0.##} mm | Analytical mass: {1:0.###} kg | {2}/{3} steps pass.</value>
+  </data>
+  <data name="Status_SelectShaftFirst" xml:space="preserve">
+    <value>Select a shaft first.</value>
+  </data>
+  <data name="StatusFmt_CadBlocked" xml:space="preserve">
+    <value>CAD build blocked: fix {0} validation error(s) first.</value>
+  </data>
+  <data name="Status_CadCancelled" xml:space="preserve">
+    <value>CAD generation cancelled.</value>
+  </data>
+  <data name="StatusFmt_CadFailed" xml:space="preserve">
+    <value>CAD generation failed: {0}</value>
+  </data>
+  <data name="Status_NoSldprtPayload" xml:space="preserve">
+    <value>No generated .SLDPRT payload found. Run 'Build in SolidWorks' first.</value>
+  </data>
+  <data name="Fmt_FallbackSldprtName" xml:space="preserve">
+    <value>{0}.SLDPRT</value>
+  </data>
+  <data name="Dialog_CadFilter" xml:space="preserve">
+    <value>SolidWorks Part / CAD Payload (*.SLDPRT;*.json)|*.SLDPRT;*.json|All files (*.*)|*.*</value>
+  </data>
+  <data name="StatusFmt_ExportedCad" xml:space="preserve">
+    <value>Exported CAD file to '{0}' ({1:N0} bytes).</value>
+  </data>
+  <data name="Dialog_JsonSaveFilter" xml:space="preserve">
+    <value>MechForge Project (*.mechforge.json)|*.mechforge.json|JSON (*.json)|*.json</value>
+  </data>
+  <data name="Dialog_JsonDefaultFile" xml:space="preserve">
+    <value>drive-system.mechforge.json</value>
+  </data>
+  <data name="Status_JsonSaved" xml:space="preserve">
+    <value>Project saved atomically to JSON.</value>
+  </data>
+  <data name="StatusFmt_JsonSaveFailed" xml:space="preserve">
+    <value>JSON save failed: {0}</value>
+  </data>
+  <data name="Dialog_JsonOpenFilter" xml:space="preserve">
+    <value>MechForge Project (*.json)|*.json</value>
+  </data>
+  <data name="Status_JsonLoaded" xml:space="preserve">
+    <value>Project loaded from JSON.</value>
+  </data>
+  <data name="StatusFmt_JsonLoadFailed" xml:space="preserve">
+    <value>JSON load failed: {0}</value>
+  </data>
+  <data name="Status_DbSaved" xml:space="preserve">
+    <value>Project saved transactionally to normalized SQLite DB (with TPH &amp; split CAD tables).</value>
+  </data>
+  <data name="StatusFmt_DbSaveFailed" xml:space="preserve">
+    <value>Database save failed: {0}</value>
+  </data>
+  <data name="Status_DbEmpty" xml:space="preserve">
+    <value>SQLite database has no saved projects yet.</value>
+  </data>
+  <data name="StatusFmt_DbLoaded" xml:space="preserve">
+    <value>Loaded project '{0}' from normalized SQLite DB.</value>
+  </data>
+  <data name="StatusFmt_DbLoadFailed" xml:space="preserve">
+    <value>Database load failed: {0}</value>
+  </data>
+  <data name="Status_NoShaftsToAnalyze" xml:space="preserve">
+    <value>No shafts in project to analyze.</value>
+  </data>
+  <data name="StatusFmt_AnalyzedShafts" xml:space="preserve">
+    <value>Analyzed {0} shaft(s): Sequential {1:0.#} ms vs Parallel {2:0.#} ms.</value>
+  </data>
+  <data name="Status_AnalysisCancelled" xml:space="preserve">
+    <value>Stress analysis cancelled.</value>
+  </data>
+  <data name="Dialog_CsvFilter" xml:space="preserve">
+    <value>CSV (*.csv)|*.csv</value>
+  </data>
+  <data name="Dialog_CsvDefaultFile" xml:space="preserve">
+    <value>MechForge_BOM.csv</value>
+  </data>
+  <data name="Csv_Header" xml:space="preserve">
+    <value>Mechanism,SubAssembly,PartNumber,PartName,Kind,Quantity,UnitMassKg,TotalMassKg</value>
+  </data>
+  <data name="StatusFmt_BomExported" xml:space="preserve">
+    <value>BOM exported to '{0}'.</value>
+  </data>
+  <data name="Badge_Mech" xml:space="preserve">
+    <value>MECH</value>
+  </data>
+  <data name="Badge_Link" xml:space="preserve">
+    <value>LINK</value>
+  </data>
+  <data name="Badge_Node" xml:space="preserve">
+    <value>NODE</value>
+  </data>
+  <data name="Badge_Shaft" xml:space="preserve">
+    <value>SHAFT</value>
+  </data>
+  <data name="Fmt_MechSubtitle" xml:space="preserve">
+    <value>{0:0.#} kW @ {1:0.#} rpm · {2:0.##} kg</value>
+  </data>
+  <data name="Fmt_LinkTitle" xml:space="preserve">
+    <value>Link → {0}</value>
+  </data>
+  <data name="Fmt_LinkSubtitle" xml:space="preserve">
+    <value>{0} · i = {1:0.##}, η = {2:0.##}</value>
+  </data>
+  <data name="Fmt_NodeSubtitle" xml:space="preserve">
+    <value>{0} parts · {1:0.##} kg</value>
+  </data>
+  <data name="Fmt_PartSubtitle" xml:space="preserve">
+    <value>{0} · Qty {1} · {2:0.##} kg</value>
+  </data>
+  <data name="DatabaseFileName" xml:space="preserve">
+    <value>mechforge.db</value>
+  </data>
+</root>
