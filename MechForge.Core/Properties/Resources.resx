@@ -1,0 +1,437 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true" msdata:UseCurrentLocale="true">
+      <xsd:complexType>
+        <xsd:choice minOccurs="0" maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="AnalysisReportTitle" xml:space="preserve">
+    <value>Shaft Stress &amp; Safety Analysis</value>
+  </data>
+  <data name="AnalysisModeSequential" xml:space="preserve">
+    <value>Sequential</value>
+  </data>
+  <data name="AnalysisModeParallel" xml:space="preserve">
+    <value>Parallel</value>
+  </data>
+  <data name="ValCode_ShaftEmpty" xml:space="preserve">
+    <value>SHAFT_EMPTY</value>
+  </data>
+  <data name="ValMsg_ShaftEmpty" xml:space="preserve">
+    <value>Shaft must contain at least one step.</value>
+  </data>
+  <data name="ValCode_TorqueNegative" xml:space="preserve">
+    <value>TORQUE_NEGATIVE</value>
+  </data>
+  <data name="ValMsg_TorqueNegative" xml:space="preserve">
+    <value>Torque T cannot be negative.</value>
+  </data>
+  <data name="ValCode_MaterialStressInvalid" xml:space="preserve">
+    <value>MATERIAL_STRESS_INVALID</value>
+  </data>
+  <data name="ValMsg_MaterialStressInvalid" xml:space="preserve">
+    <value>Allowable shear stress [τ] must be greater than zero.</value>
+  </data>
+  <data name="ValCode_DimensionInvalid" xml:space="preserve">
+    <value>DIMENSION_INVALID</value>
+  </data>
+  <data name="ValFmt_DimensionInvalid" xml:space="preserve">
+    <value>Step #{0} ({1}): diameter and length must be positive.</value>
+  </data>
+  <data name="ValFmt_SuggestedDiameterHint" xml:space="preserve">
+    <value> Suggested standard diameter: Ø{0:0.#} mm.</value>
+  </data>
+  <data name="ValCode_MinTorqueDiameter" xml:space="preserve">
+    <value>MIN_TORQUE_DIAMETER</value>
+  </data>
+  <data name="ValFmt_MinTorqueDiameter" xml:space="preserve">
+    <value>Step #{0} ({1}): Ø{2:0.#} mm is smaller than minimum required Ø{3:0.##} mm for T={4:0.#} N·m.{5}</value>
+  </data>
+  <data name="ValCode_NonStandardDiameter" xml:space="preserve">
+    <value>NON_STANDARD_DIAMETER</value>
+  </data>
+  <data name="ValFmt_NonStandardDiameter" xml:space="preserve">
+    <value>Step #{0} ({1}): Ø{2:0.#} mm is not in the standard Ra40 / GOST 6636 series.</value>
+  </data>
+  <data name="ValCode_BearingDiameterNotMultipleOf5" xml:space="preserve">
+    <value>BEARING_DIAMETER_NOT_MULTIPLE_OF_5</value>
+  </data>
+  <data name="ValFmt_BearingDiameterNotMultipleOf5" xml:space="preserve">
+    <value>Step #{0} ({1}): bearing seat diameter Ø{2:0.#} mm must be a multiple of 5 mm.</value>
+  </data>
+  <data name="ValCode_ShoulderTooSmall" xml:space="preserve">
+    <value>SHOULDER_TOO_SMALL</value>
+  </data>
+  <data name="ValFmt_ShoulderTooSmall" xml:space="preserve">
+    <value>Transition #{0} → #{1}: shoulder height {2:0.##} mm is below minimum {3} mm.</value>
+  </data>
+  <data name="ValCode_ShoulderTooLarge" xml:space="preserve">
+    <value>SHOULDER_TOO_LARGE</value>
+  </data>
+  <data name="ValFmt_ShoulderTooLarge" xml:space="preserve">
+    <value>Transition #{0} → #{1}: shoulder height {2:0.##} mm exceeds {3} mm.</value>
+  </data>
+  <data name="ValCode_MissingTransitionFillet" xml:space="preserve">
+    <value>MISSING_TRANSITION_FILLET</value>
+  </data>
+  <data name="ValFmt_MissingTransitionFillet" xml:space="preserve">
+    <value>Transition #{0} → #{1}: missing stress-relief fillet.</value>
+  </data>
+  <data name="ValCode_ExcessiveTotalLength" xml:space="preserve">
+    <value>EXCESSIVE_TOTAL_LENGTH</value>
+  </data>
+  <data name="ValFmt_ExcessiveTotalLength" xml:space="preserve">
+    <value>Total shaft length {0:0.##} mm exceeds {1} mm.</value>
+  </data>
+  <data name="ValCode_HighSlendernessRatio" xml:space="preserve">
+    <value>HIGH_SLENDERNESS_RATIO</value>
+  </data>
+  <data name="ValFmt_HighSlendernessRatio" xml:space="preserve">
+    <value>Slenderness ratio L/d = {0:0.1} exceeds {1:0.0}; verify deflection and critical speed.</value>
+  </data>
+  <data name="CadDefaultVersion" xml:space="preserve">
+    <value>Simulated CAD v1.0</value>
+  </data>
+  <data name="CadDefaultStatus" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="FeatureKind_Chamfer" xml:space="preserve">
+    <value>Chamfer</value>
+  </data>
+  <data name="FeatureFmt_ChamferSummary" xml:space="preserve">
+    <value>Chamfer {0:0.#}×{1:0.#}° ({2})</value>
+  </data>
+  <data name="ValCode_ChamferInvalid" xml:space="preserve">
+    <value>CHAMFER_INVALID</value>
+  </data>
+  <data name="ValFmt_ChamferInvalid" xml:space="preserve">
+    <value>{0}: chamfer size and angle must be valid positive values.</value>
+  </data>
+  <data name="ValCode_ChamferTooLarge" xml:space="preserve">
+    <value>CHAMFER_TOO_LARGE</value>
+  </data>
+  <data name="ValFmt_ChamferTooLarge" xml:space="preserve">
+    <value>{0}: chamfer {1:0.#} mm exceeds step geometry limits.</value>
+  </data>
+  <data name="CadOpFmt_Chamfer" xml:space="preserve">
+    <value>AddChamfer {0}×{1}° on '{2}' ({3} edge at X={4:0.##} mm)</value>
+  </data>
+  <data name="FeatureKind_Fillet" xml:space="preserve">
+    <value>Fillet</value>
+  </data>
+  <data name="FeatureFmt_FilletSummary" xml:space="preserve">
+    <value>Fillet R={0:0.#} mm ({1})</value>
+  </data>
+  <data name="ValCode_FilletRadiusInvalid" xml:space="preserve">
+    <value>FILLET_RADIUS_INVALID</value>
+  </data>
+  <data name="ValFmt_FilletRadiusInvalid" xml:space="preserve">
+    <value>{0}: fillet radius must be greater than 0 mm.</value>
+  </data>
+  <data name="ValCode_FilletAtFreeEnd" xml:space="preserve">
+    <value>FILLET_AT_FREE_END</value>
+  </data>
+  <data name="ValFmt_FilletAtFreeEnd" xml:space="preserve">
+    <value>{0}: fillet on {1} is placed at a free shaft end rather than a step shoulder.</value>
+  </data>
+  <data name="ValCode_FilletNoDiameterChange" xml:space="preserve">
+    <value>FILLET_NO_DIAMETER_CHANGE</value>
+  </data>
+  <data name="ValFmt_FilletNoDiameterChange" xml:space="preserve">
+    <value>{0}: adjacent step has identical diameter; fillet has no shoulder.</value>
+  </data>
+  <data name="ValCode_FilletExceedsShoulder" xml:space="preserve">
+    <value>FILLET_EXCEEDS_SHOULDER</value>
+  </data>
+  <data name="ValFmt_FilletExceedsShoulder" xml:space="preserve">
+    <value>{0}: fillet radius R={1:0.#} mm exceeds shoulder height {2:0.##} mm.</value>
+  </data>
+  <data name="CadOpFmt_Fillet" xml:space="preserve">
+    <value>AddFillet R={0} mm on '{1}' ({2} at X={3:0.##} mm)</value>
+  </data>
+  <data name="FeatureKind_Keyway" xml:space="preserve">
+    <value>Keyway</value>
+  </data>
+  <data name="FeatureFmt_KeywaySummary" xml:space="preserve">
+    <value>Keyway {0:0.#}×{1:0.#} mm, L={2:0.#} mm (offset {3:0.#} mm)</value>
+  </data>
+  <data name="ValCode_KeywayDimensionInvalid" xml:space="preserve">
+    <value>KEYWAY_DIMENSION_INVALID</value>
+  </data>
+  <data name="ValFmt_KeywayDimensionInvalid" xml:space="preserve">
+    <value>{0}: keyway dimensions must be positive.</value>
+  </data>
+  <data name="ValCode_KeywayDiameterOutOfRange" xml:space="preserve">
+    <value>KEYWAY_DIAMETER_OUT_OF_RANGE</value>
+  </data>
+  <data name="ValFmt_KeywayDiameterOutOfRange" xml:space="preserve">
+    <value>{0} (Ø{1:0.#} mm) is outside the standard DIN 6885 keyway table.</value>
+  </data>
+  <data name="ValCode_KeywayNonStandardSize" xml:space="preserve">
+    <value>KEYWAY_NON_STANDARD_SIZE</value>
+  </data>
+  <data name="ValFmt_KeywayNonStandardSize" xml:space="preserve">
+    <value>{0}: keyway {1:0.#}×{2:0.#} mm does not match standard {3:0.#}×{4:0.#} mm for Ø{5:0.#} mm.</value>
+  </data>
+  <data name="ValCode_KeywayExceedsStepLength" xml:space="preserve">
+    <value>KEYWAY_EXCEEDS_STEP_LENGTH</value>
+  </data>
+  <data name="ValFmt_KeywayExceedsStepLength" xml:space="preserve">
+    <value>{0}: keyway end ({1:0.#} mm) exceeds step length ({2:0.#} mm).</value>
+  </data>
+  <data name="ValCode_KeywayTightEndMargin" xml:space="preserve">
+    <value>KEYWAY_TIGHT_END_MARGIN</value>
+  </data>
+  <data name="ValFmt_KeywayTightEndMargin" xml:space="preserve">
+    <value>{0}: keyway end margin is smaller than {1} mm.</value>
+  </data>
+  <data name="CadOpFmt_Keyway" xml:space="preserve">
+    <value>CutKeyway on '{0}' at X={1:0.##} mm (b={2}, t1={3}, L={4} mm)</value>
+  </data>
+  <data name="FeatureDiscriminator_Keyway" xml:space="preserve">
+    <value>keyway</value>
+  </data>
+  <data name="FeatureDiscriminator_Chamfer" xml:space="preserve">
+    <value>chamfer</value>
+  </data>
+  <data name="FeatureDiscriminator_Fillet" xml:space="preserve">
+    <value>fillet</value>
+  </data>
+  <data name="PartDiscriminator_Shaft" xml:space="preserve">
+    <value>shaft</value>
+  </data>
+  <data name="PartDiscriminator_Standard" xml:space="preserve">
+    <value>standard</value>
+  </data>
+  <data name="MatCode_Steel45" xml:space="preserve">
+    <value>Steel45</value>
+  </data>
+  <data name="MatName_Steel45" xml:space="preserve">
+    <value>Steel 45 (C45)</value>
+  </data>
+  <data name="MatCode_Steel40X" xml:space="preserve">
+    <value>Steel40X</value>
+  </data>
+  <data name="MatName_Steel40X" xml:space="preserve">
+    <value>Steel 40X (40Cr)</value>
+  </data>
+  <data name="MatCode_Steel20X" xml:space="preserve">
+    <value>Steel20X</value>
+  </data>
+  <data name="MatName_Steel20X" xml:space="preserve">
+    <value>Steel 20X (20Cr)</value>
+  </data>
+  <data name="MatFmt_Display" xml:space="preserve">
+    <value>{0} ([τ]={1:0.#} MPa)</value>
+  </data>
+  <data name="DefaultProjectName" xml:space="preserve">
+    <value>Conveyor Drive System KP-200</value>
+  </data>
+  <data name="DefaultProjectAuthor" xml:space="preserve">
+    <value>Maksym Kotkov</value>
+  </data>
+  <data name="DemoMech1_Name" xml:space="preserve">
+    <value>Drive — Electric Motor 15 kW</value>
+  </data>
+  <data name="DemoMech1_Code" xml:space="preserve">
+    <value>MOT-15</value>
+  </data>
+  <data name="DemoMech1_Desc" xml:space="preserve">
+    <value>3-phase asynchronous motor 15 kW @ 1450 rpm</value>
+  </data>
+  <data name="DemoAsm1_Name" xml:space="preserve">
+    <value>Rotor Shaft Node</value>
+  </data>
+  <data name="DemoAsm1_Code" xml:space="preserve">
+    <value>SA-M1</value>
+  </data>
+  <data name="DemoShaft1_Name" xml:space="preserve">
+    <value>Motor Rotor Shaft</value>
+  </data>
+  <data name="DemoShaft1_PartNo" xml:space="preserve">
+    <value>SH-MOT-01</value>
+  </data>
+  <data name="DemoStep_BearingDE" xml:space="preserve">
+    <value>Bearing DE</value>
+  </data>
+  <data name="DemoStep_RotorCore" xml:space="preserve">
+    <value>Rotor core</value>
+  </data>
+  <data name="DemoStep_CouplingEnd" xml:space="preserve">
+    <value>Output coupling</value>
+  </data>
+  <data name="DemoMech2_Name" xml:space="preserve">
+    <value>Cylindrical Gearbox C2U-160</value>
+  </data>
+  <data name="DemoMech2_Code" xml:space="preserve">
+    <value>RED-160</value>
+  </data>
+  <data name="DemoMech2_Desc" xml:space="preserve">
+    <value>Two-stage helical gearbox (total ratio i = 8.0)</value>
+  </data>
+  <data name="DemoAsm2_Name" xml:space="preserve">
+    <value>Input Shaft Sub-Assembly</value>
+  </data>
+  <data name="DemoAsm2_Code" xml:space="preserve">
+    <value>SA-101</value>
+  </data>
+  <data name="DemoBearing1_Name" xml:space="preserve">
+    <value>Bearing FAG 6307 (35×80×21)</value>
+  </data>
+  <data name="DemoBearing1_PartNo" xml:space="preserve">
+    <value>BR-6307</value>
+  </data>
+  <data name="DemoGear1_Name" xml:space="preserve">
+    <value>Spur Gear z1=21 m=2.5</value>
+  </data>
+  <data name="DemoGear1_PartNo" xml:space="preserve">
+    <value>GR-101</value>
+  </data>
+  <data name="DemoAsm3_Name" xml:space="preserve">
+    <value>Output Shaft Sub-Assembly</value>
+  </data>
+  <data name="DemoAsm3_Code" xml:space="preserve">
+    <value>SA-102</value>
+  </data>
+  <data name="DemoBearing2_Name" xml:space="preserve">
+    <value>Bearing SKF 6212 (60×110×22)</value>
+  </data>
+  <data name="DemoBearing2_PartNo" xml:space="preserve">
+    <value>BR-6212</value>
+  </data>
+  <data name="DefaultMechanismName" xml:space="preserve">
+    <value>Mechanism</value>
+  </data>
+  <data name="DefaultMechanismCode" xml:space="preserve">
+    <value>M-01</value>
+  </data>
+  <data name="DefaultPartName" xml:space="preserve">
+    <value>New Part</value>
+  </data>
+  <data name="DefaultPartNumber" xml:space="preserve">
+    <value>PRT-001</value>
+  </data>
+  <data name="DefaultStepName" xml:space="preserve">
+    <value>Step</value>
+  </data>
+  <data name="TemplateShaft1_Name" xml:space="preserve">
+    <value>Reducer Input Shaft</value>
+  </data>
+  <data name="TemplateShaft1_PartNo" xml:space="preserve">
+    <value>SH-IN-01</value>
+  </data>
+  <data name="TemplateStep_CouplingEnd" xml:space="preserve">
+    <value>Coupling end</value>
+  </data>
+  <data name="TemplateStep_BearingA" xml:space="preserve">
+    <value>Bearing seat A</value>
+  </data>
+  <data name="TemplateStep_PinionGear" xml:space="preserve">
+    <value>Pinion gear seat</value>
+  </data>
+  <data name="TemplateStep_ThrustShoulder" xml:space="preserve">
+    <value>Thrust shoulder</value>
+  </data>
+  <data name="TemplateStep_BearingB" xml:space="preserve">
+    <value>Bearing seat B</value>
+  </data>
+  <data name="TemplateShaft2_Name" xml:space="preserve">
+    <value>Reducer Intermediate Shaft</value>
+  </data>
+  <data name="TemplateShaft2_PartNo" xml:space="preserve">
+    <value>SH-MID-02</value>
+  </data>
+  <data name="TemplateStep_DrivenGear" xml:space="preserve">
+    <value>Driven gear seat</value>
+  </data>
+  <data name="TemplateStep_SpacerShoulder" xml:space="preserve">
+    <value>Spacer shoulder</value>
+  </data>
+  <data name="TemplateStep_DrivingPinion" xml:space="preserve">
+    <value>Driving pinion seat</value>
+  </data>
+  <data name="TemplateShaft3_Name" xml:space="preserve">
+    <value>Reducer Output Shaft</value>
+  </data>
+  <data name="TemplateShaft3_PartNo" xml:space="preserve">
+    <value>SH-OUT-03</value>
+  </data>
+  <data name="TemplateStep_MainGear" xml:space="preserve">
+    <value>Main output gear seat</value>
+  </data>
+  <data name="TemplateStep_ThrustCollar" xml:space="preserve">
+    <value>Thrust collar</value>
+  </data>
+  <data name="TemplateStep_SealJournal" xml:space="preserve">
+    <value>Seal journal</value>
+  </data>
+  <data name="TemplateStep_OutputDrive" xml:space="preserve">
+    <value>Output drive end</value>
+  </data>
+  <data name="DefaultAssemblyName" xml:space="preserve">
+    <value>New Sub-Assembly</value>
+  </data>
+  <data name="DefaultAssemblyCode" xml:space="preserve">
+    <value>SA-01</value>
+  </data>
+  <data name="Err_DimensionPositive" xml:space="preserve">
+    <value>Dimension must be greater than 0 mm.</value>
+  </data>
+  <data name="Fmt_Millimeters" xml:space="preserve">
+    <value>{0:0.##} mm</value>
+  </data>
+  <data name="Err_TorqueNonNegative" xml:space="preserve">
+    <value>Torque cannot be negative.</value>
+  </data>
+  <data name="Err_AllowableStressPositive" xml:space="preserve">
+    <value>Allowable shear stress must be positive.</value>
+  </data>
+  <data name="Fmt_NewtonMeters" xml:space="preserve">
+    <value>{0:0.##} N·m</value>
+  </data>
+</root>
