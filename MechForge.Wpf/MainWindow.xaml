@@ -166,6 +166,27 @@
                         <TextBlock Text="{x:Static props:Resources.Tree_Title}" FontSize="15" FontWeight="Bold" Foreground="{StaticResource TextPrimaryBrush}"/>
                         <TextBlock Text="{x:Static props:Resources.Tree_Subtitle}" FontSize="11.5" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,2,0,8"/>
                         <TextBox Text="{Binding SearchQuery, UpdateSourceTrigger=PropertyChanged}" ToolTip="{x:Static props:Resources.Tree_SearchTooltip}"/>
+
+                        <!-- Quick Rename for Selected Tree Element / Mechanism -->
+                        <Grid Margin="0,6,0,4">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBox Grid.Column="0"
+                                     Text="{Binding EditableName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                     Margin="0,0,6,0">
+                                <TextBox.InputBindings>
+                                    <KeyBinding Key="Return" Command="{Binding ApplyRenameCommand}"/>
+                                </TextBox.InputBindings>
+                            </TextBox>
+                            <Button Grid.Column="1"
+                                    Content="Rename"
+                                    Style="{StaticResource PillButtonStyle}"
+                                    Command="{Binding ApplyRenameCommand}"
+                                    FontSize="11"
+                                    Padding="10,4"/>
+                        </Grid>
                     </StackPanel>
 
                     <StackPanel DockPanel.Dock="Bottom" Margin="0,8,0,0">
@@ -416,6 +437,24 @@
                                     <Button Content="{x:Static props:Resources.Btn_PropagateTorques}" Style="{StaticResource PrimaryPillButtonStyle}" Command="{Binding PropagateTorquesCommand}"/>
                                 </StackPanel>
                             </DockPanel>
+
+                            <!-- Rename Selected Mechanism / Element Bar -->
+                            <Border Background="#F8FAFC" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="8" Padding="10" Margin="0,0,0,12">
+                                <DockPanel>
+                                    <TextBlock Text="Rename selected:" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                                    <Button DockPanel.Dock="Right"
+                                            Content="Apply Name"
+                                            Style="{StaticResource PrimaryPillButtonStyle}"
+                                            Command="{Binding ApplyRenameCommand}"
+                                            Margin="8,0,0,0"/>
+                                    <TextBox Text="{Binding EditableName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                             VerticalAlignment="Center">
+                                        <TextBox.InputBindings>
+                                            <KeyBinding Key="Return" Command="{Binding ApplyRenameCommand}"/>
+                                        </TextBox.InputBindings>
+                                    </TextBox>
+                                </DockPanel>
+                            </Border>
 
                             <DataGrid ItemsSource="{Binding MechanismSummaries}" AutoGenerateColumns="False" IsReadOnly="True" MinHeight="180" Margin="0,0,0,16">
                                 <DataGrid.Columns>
