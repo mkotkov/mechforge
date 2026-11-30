@@ -31,6 +31,7 @@ public partial class MainViewModel : ObservableObject
     [ObservableProperty] private ShaftPart? selectedShaft;
     [ObservableProperty] private ShaftStep? selectedStep;
     [ObservableProperty] private ShaftFeatureBase? selectedFeature;
+    [ObservableProperty] private string editableName = string.Empty;
 
     [ObservableProperty] private ObservableCollection<ShaftStep> shaftSteps = [];
     [ObservableProperty] private ObservableCollection<ShaftFeatureBase> stepFeatures = [];
@@ -85,6 +86,12 @@ public partial class MainViewModel : ObservableObject
     partial void OnProjectChanged(MechanicalProject value) => InitializeSelectionFromProject(value);
     partial void OnSearchQueryChanged(string value) => RebuildTree();
 
+    partial void OnSelectedMechanismChanged(Mechanism? value)
+    {
+        if (value is not null && SelectedTreeNode?.Model is Mechanism)
+            EditableName = value.Name;
+    }
+
     partial void OnSelectedShaftChanged(ShaftPart? value)
     {
         SyncStepsFromShaft(value);
@@ -98,7 +105,27 @@ public partial class MainViewModel : ObservableObject
             ? []
             : new ObservableCollection<ShaftFeatureBase>(value.Features);
         SelectedFeature = StepFeatures.FirstOrDefault();
+
+        if (value is not null && SelectedTreeNode?.Model is not ShaftStep)
+            EditableName = value.Name;
     }
+
+    partial void OnSelectedTreeNodeChanged(ProjectTreeNode? value)
+    {
+        var name = ResolveModelName(value?.Model);
+        if (name is not null)
+            EditableName = name;
+    }
+
+    private static string? ResolveModelName(object? model) => model switch
+    {
+        Mechanism m => m.Name,
+        SubAssembly a => a.Name,
+        Part p => p.Name,
+        ShaftStep s => s.Name,
+        ShaftFeatureBase f => f.Summary,
+        _ => null
+    };
 
     private void InitializeSelectionFromProject(MechanicalProject proj)
     {
@@ -110,6 +137,8 @@ public partial class MainViewModel : ObservableObject
             .SelectMany(a => a.Parts)
             .OfType<ShaftPart>()
             .FirstOrDefault();
+
+        EditableName = SelectedMechanism?.Name ?? string.Empty;
 
         RebuildTree();
         RefreshBom();
@@ -198,6 +227,58 @@ public partial class MainViewModel : ObservableObject
         Project = MechanicalProject.CreateDemo();
         StoragePath = Resources.Storage_NewDemo;
         StatusMessage = Resources.Status_DemoLoaded;
+    }
+
+    [RelayCommand]
+    private void ApplyRename()
+    {
+        var trimmed = EditableName?.Trim() ?? string.Empty;
+        if (string.IsNullOrWhiteSpace(trimmed))
+        {
+            StatusMessage = "Name cannot be empty or whitespace.";
+            return;
+        }
+
+        EditableName = trimmed;
+
+        if (SelectedTreeNode?.Model is Mechanism mech)
+        {
+            mech.Name = trimmed;
+        }
+        else if (SelectedTreeNode?.Model is SubAssembly asm)
+        {
+            asm.Name = trimmed;
+        }
+        else if (SelectedTreeNode?.Model is Part part)
+        {
+            part.Name = trimmed;
+        }
+        else if (SelectedTreeNode?.Model is ShaftStep treeStep)
+        {
+            treeStep.Name = trimmed;
+        }
+        else if (SelectedStep is not null && SelectedTabIndex == 0 && SelectedTreeNode is null)
+        {
+            SelectedStep.Name = trimmed;
+        }
+        else if (SelectedMechanism is not null)
+        {
+            SelectedMechanism.Name = trimmed;
+        }
+        else
+        {
+            return;
+        }
+
+        Project.Touch();
+        OnPropertyChanged(nameof(SelectedMechanism));
+        OnPropertyChanged(nameof(SelectedAssembly));
+        OnPropertyChanged(nameof(SelectedShaft));
+        OnPropertyChanged(nameof(SelectedStep));
+        PreviewRenderTick++;
+        RebuildTree();
+        RefreshBom();
+        StatusMessage = $"Renamed to '{trimmed}'.";
     }
 
     [RelayCommand]
@@ -295,6 +376,7 @@ public partial class MainViewModel : ObservableObject
         };
         Project.Mechanisms.Add(mech);
         SelectedMechanism = mech;
+        EditableName = mech.Name;
         Project.Touch();
         RebuildTree();
         RefreshBom();
@@ -319,6 +401,7 @@ public partial class MainViewModel : ObservableObject
         };
         mech.Assemblies.Add(node);
         SelectedAssembly = node;
+        EditableName = node.Name;
         Project.Touch();
         RebuildTree();
         RefreshBom();
@@ -357,6 +440,7 @@ public partial class MainViewModel : ObservableObject
         shaft.Name = string.Format(Resources.Fmt_ShaftName, node.Parts.OfType<ShaftPart>().Count() + 1);
         node.AddPart(shaft);
         SelectedShaft = shaft;
+        EditableName = shaft.Name;
         Project.Touch();
         RebuildTree();
         RefreshBom();
@@ -375,6 +459,7 @@ public partial class MainViewModel : ObservableObject
         };
         node.AddPart(created);
         SelectedShaft = created;
+        EditableName = created.Name;
         Project.Touch();
         RebuildTree();
         RefreshBom();
@@ -925,6 +1010,10 @@ public partial class MainViewModel : ObservableObject
     public void SelectNode(ProjectTreeNode node)
     {
         SelectedTreeNode = node;
+        var name = ResolveModelName(node.Model);
+        if (name is not null)
+            EditableName = name;
+
         switch (node.Model)
         {
             case Mechanism mech:
