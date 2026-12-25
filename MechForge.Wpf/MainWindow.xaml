@@ -593,6 +593,48 @@
                                 </StackPanel>
                             </Border>
 
+                            <!-- Card 2.5: Saved Projects in SQLite -->
+                            <Border Style="{StaticResource CardStyle}" Margin="0,0,0,12">
+                                <DockPanel>
+                                    <DockPanel DockPanel.Dock="Top" Margin="0,0,0,8">
+                                        <TextBlock Text="{x:Static props:Resources.Storage_SavedProjectsTitle}" FontSize="15" FontWeight="Bold" VerticalAlignment="Center"/>
+                                        
+                                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                                            <Button Content="{x:Static props:Resources.Btn_RefreshProjects}"
+                                                    Style="{StaticResource PillButtonStyle}"
+                                                    Command="{Binding RefreshSavedProjectsCommand}"
+                                                    Margin="0,0,6,0"/>
+                                            <Button Content="Delete"
+                                                    Style="{StaticResource PillButtonStyle}"
+                                                    Command="{Binding DeleteSelectedProjectCommand}"
+                                                    Margin="0,0,6,0"/>
+                                            <Button Content="{x:Static props:Resources.Btn_LoadSelectedProject}"
+                                                    Style="{StaticResource PrimaryPillButtonStyle}"
+                                                    Command="{Binding LoadSelectedProjectCommand}"/>
+                                        </StackPanel>
+                                      
+                                    </DockPanel>
+
+                                    <DataGrid ItemsSource="{Binding SavedProjects}"
+                                              SelectedItem="{Binding SelectedSavedProject}"
+                                              AutoGenerateColumns="False"
+                                              IsReadOnly="True"
+                                              SelectionMode="Single"
+                                              HeadersVisibility="Column"
+                                              MaxHeight="210">
+                                        <DataGrid.InputBindings>
+                                            <MouseBinding MouseAction="LeftDoubleClick" Command="{Binding LoadSelectedProjectCommand}"/>
+                                        </DataGrid.InputBindings>
+                                        <DataGrid.Columns>
+                                            <DataGridTextColumn Header="{x:Static props:Resources.Label_ProjectName}" Binding="{Binding Name}" Width="2*"/>
+                                            <DataGridTextColumn Header="{x:Static props:Resources.Label_Author}" Binding="{Binding Author}" Width="*"/>
+                                            <DataGridTextColumn Header="{x:Static props:Resources.Col_Mechanism}" Binding="{Binding MechanismsCount}" Width="110"/>
+                                            <DataGridTextColumn Header="{x:Static props:Resources.Col_Updated}" Binding="{Binding ModifiedAt, StringFormat=yyyy-MM-dd HH:mm}" Width="145"/>
+                                        </DataGrid.Columns>
+                                    </DataGrid>
+                                </DockPanel>
+                            </Border>
+
                             <!-- Card 3: Project Templates -->
                             <Border Style="{StaticResource CardStyle}">
                                 <DockPanel>

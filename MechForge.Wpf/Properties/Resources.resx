@@ -720,4 +720,16 @@
   <data name="DatabaseFileName" xml:space="preserve">
     <value>mechforge.db</value>
   </data>
+  <data name="Storage_SavedProjectsTitle" xml:space="preserve">
+    <value>Saved Projects (SQLite)</value>
+  </data>
+  <data name="Btn_RefreshProjects" xml:space="preserve">
+    <value>Refresh List</value>
+  </data>
+  <data name="Btn_LoadSelectedProject" xml:space="preserve">
+    <value>Load Selected</value>
+  </data>
+  <data name="Col_Updated" xml:space="preserve">
+    <value>Updated</value>
+  </data>
 </root>

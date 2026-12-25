@@ -8,6 +8,13 @@ using Microsoft.EntityFrameworkCore;
 
 namespace MechForge.Persistence;
 
+public sealed record SavedProjectSummary(
+    Guid Id,
+    string Name,
+    string Author,
+    DateTimeOffset ModifiedAt,
+    int MechanismsCount);
+
 /// <summary>
 /// Relational EF Core + SQLite storage with TPH inheritance, transactional writes,
 /// and split CAD tables (CadExports, CadMassProperties, lazy CadFiles BLOB).
@@ -22,6 +29,25 @@ public sealed class EfCoreProjectStorage(IDbContextFactory<MechForgeDbContext> d
     {
         if (binary is { Length: > 0 })
             _pendingCadBinaries[shaftPartId] = binary;
+    }
+
+    public async Task<IReadOnlyList<SavedProjectSummary>> ListProjectsAsync(CancellationToken cancellationToken = default)
+    {
+        await using var db = await dbFactory.CreateDbContextAsync(cancellationToken);
+
+        var items = await db.Projects
+            .AsNoTracking()
+            .Select(p => new SavedProjectSummary(
+                p.Id,
+                p.Name,
+                p.Author,
+                p.ModifiedAt,
+                p.Mechanisms.Count))
+            .ToListAsync(cancellationToken);
+
+        return items
+            .OrderByDescending(p => p.ModifiedAt)
+            .ToList();
     }
 
     public async Task SaveAsync(ProjectDto dto, string? path = null, CancellationToken cancellationToken = default)
@@ -42,11 +68,12 @@ public sealed class EfCoreProjectStorage(IDbContextFactory<MechForgeDbContext> d
                 .ToDictionaryAsync(x => x.ShaftPartId, x => x.PartFileBinary, cancellationToken);
 
             var existingProject = await db.Projects
-             .Include(p => p.Connections)
-             .Include(p => p.Mechanisms)
-                 .ThenInclude(m => m.Assemblies)
-                     .ThenInclude(a => a.Parts)
-             .FirstOrDefaultAsync(p => p.Id == project.Id, cancellationToken);
+                .Include(p => p.Connections)
+                .Include(p => p.Mechanisms)
+                    .ThenInclude(m => m.Assemblies)
+                        .ThenInclude(a => a.Parts)
+                .FirstOrDefaultAsync(p => p.Id == project.Id, cancellationToken);
+
             if (existingProject is not null)
             {
                 var existingShaftIds = existingProject.Mechanisms
@@ -83,6 +110,59 @@ public sealed class EfCoreProjectStorage(IDbContextFactory<MechForgeDbContext> d
         }
     }
 
+    public async Task<bool> DeleteProjectAsync(Guid projectId, CancellationToken cancellationToken = default)
+    {
+        if (projectId == Guid.Empty)
+            return false;
+
+        await using var db = await dbFactory.CreateDbContextAsync(cancellationToken);
+        await using var tx = await db.Database.BeginTransactionAsync(cancellationToken);
+
+        try
+        {
+            var existingProject = await db.Projects
+                .Include(p => p.Connections)
+                .Include(p => p.Mechanisms)
+                    .ThenInclude(m => m.Assemblies)
+                        .ThenInclude(a => a.Parts)
+                .FirstOrDefaultAsync(p => p.Id == projectId, cancellationToken);
+
+            if (existingProject is null)
+                return false;
+
+            var existingShaftIds = existingProject.Mechanisms
+                .SelectMany(m => m.Assemblies)
+                .SelectMany(a => a.Parts)
+                .OfType<ShaftPartEntity>()
+                .Select(s => s.Id)
+                .ToList();
+
+            if (existingShaftIds.Count > 0)
+            {
+                await db.ShaftSteps
+                    .Where(s => existingShaftIds.Contains(s.ShaftPartId))
+                    .ExecuteDeleteAsync(cancellationToken);
+
+                await db.CadExports
+                    .Where(c => existingShaftIds.Contains(c.ShaftPartId))
+                    .ExecuteDeleteAsync(cancellationToken);
+
+                foreach (var shaftId in existingShaftIds)
+                    _pendingCadBinaries.Remove(shaftId);
+            }
+
+            db.Projects.Remove(existingProject);
+            await db.SaveChangesAsync(cancellationToken);
+            await tx.CommitAsync(cancellationToken);
+            return true;
+        }
+        catch
+        {
+            await tx.RollbackAsync(cancellationToken);
+            throw;
+        }
+    }
+
     public async Task<ProjectDto?> LoadAsync(string? path = null, CancellationToken cancellationToken = default)
     {
         await using var db = await dbFactory.CreateDbContextAsync(cancellationToken);
@@ -98,9 +178,19 @@ public sealed class EfCoreProjectStorage(IDbContextFactory<MechForgeDbContext> d
         if (latestProjectId == Guid.Empty)
             return null;
 
+        return await LoadProjectAsync(latestProjectId, cancellationToken);
+    }
+
+    public async Task<ProjectDto?> LoadProjectAsync(Guid projectId, CancellationToken cancellationToken = default)
+    {
+        if (projectId == Guid.Empty)
+            return null;
+
+        await using var db = await dbFactory.CreateDbContextAsync(cancellationToken);
+
         var entity = await db.Projects
             .AsNoTracking()
-            .Where(p => p.Id == latestProjectId)
+            .Where(p => p.Id == projectId)
             .Include(p => p.Connections)
             .Include(p => p.Mechanisms)
                 .ThenInclude(m => m.Assemblies)
@@ -147,7 +237,29 @@ public sealed class EfCoreProjectStorage(IDbContextFactory<MechForgeDbContext> d
                         c.CadFile.PreviewImagePng)))
             .ToDictionaryAsync(c => c.ShaftPartId, cancellationToken);
 
-        var domain = new MechanicalProject
+        var domain = MapProjectToDomain(entity, stepsByShaft, cadExports);
+        return ProjectDto.FromDomain(domain);
+    }
+
+    public async Task<byte[]?> LoadCadPartBinaryAsync(Guid shaftPartId, CancellationToken cancellationToken = default)
+    {
+        if (_pendingCadBinaries.TryGetValue(shaftPartId, out var staged))
+            return staged;
+
+        await using var db = await dbFactory.CreateDbContextAsync(cancellationToken);
+        return await db.CadFiles
+            .AsNoTracking()
+            .Where(f => f.CadExport != null && f.CadExport.ShaftPartId == shaftPartId)
+            .Select(f => f.PartFileBinary)
+            .FirstOrDefaultAsync(cancellationToken);
+    }
+
+    private static MechanicalProject MapProjectToDomain(
+        ProjectEntity entity,
+        List<ShaftStepEntity> stepsByShaft,
+        Dictionary<Guid, CadExportProjection> cadExports)
+    {
+        return new MechanicalProject
         {
             Id = entity.Id,
             Name = entity.Name,
@@ -185,21 +297,6 @@ public sealed class EfCoreProjectStorage(IDbContextFactory<MechForgeDbContext> d
                         }).ToList()
                 }).ToList()
         };
-
-        return ProjectDto.FromDomain(domain);
-    }
-
-    public async Task<byte[]?> LoadCadPartBinaryAsync(Guid shaftPartId, CancellationToken cancellationToken = default)
-    {
-        if (_pendingCadBinaries.TryGetValue(shaftPartId, out var staged))
-            return staged;
-
-        await using var db = await dbFactory.CreateDbContextAsync(cancellationToken);
-        return await db.CadFiles
-            .AsNoTracking()
-            .Where(f => f.CadExport != null && f.CadExport.ShaftPartId == shaftPartId)
-            .Select(f => f.PartFileBinary)
-            .FirstOrDefaultAsync(cancellationToken);
     }
 
     private ProjectEntity MapToEntity(MechanicalProject project, Dictionary<Guid, byte[]?> existingBlobs)
