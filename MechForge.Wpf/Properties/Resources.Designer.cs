@@ -304,6 +304,15 @@ namespace MechForge.Wpf.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Load Selected.
+        /// </summary>
+        public static string Btn_LoadSelectedProject {
+            get {
+                return ResourceManager.GetString("Btn_LoadSelectedProject", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to ↓.
         /// </summary>
         public static string Btn_MoveDown {
@@ -363,6 +372,15 @@ namespace MechForge.Wpf.Properties {
         public static string Btn_RefreshBom {
             get {
                 return ResourceManager.GetString("Btn_RefreshBom", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Refresh List.
+        /// </summary>
+        public static string Btn_RefreshProjects {
+            get {
+                return ResourceManager.GetString("Btn_RefreshProjects", resourceCulture);
             }
         }
         
@@ -660,6 +678,15 @@ namespace MechForge.Wpf.Properties {
         public static string Col_UnitMass {
             get {
                 return ResourceManager.GetString("Col_UnitMass", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Updated.
+        /// </summary>
+        public static string Col_Updated {
+            get {
+                return ResourceManager.GetString("Col_Updated", resourceCulture);
             }
         }
         
@@ -1704,6 +1731,15 @@ namespace MechForge.Wpf.Properties {
         public static string Storage_NewDemo {
             get {
                 return ResourceManager.GetString("Storage_NewDemo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Saved Projects (SQLite).
+        /// </summary>
+        public static string Storage_SavedProjectsTitle {
+            get {
+                return ResourceManager.GetString("Storage_SavedProjectsTitle", resourceCulture);
             }
         }
         

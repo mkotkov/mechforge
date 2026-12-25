@@ -61,6 +61,24 @@ namespace MechForge.Persistence.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Load Selected.
+        /// </summary>
+        public static string Btn_LoadSelectedProject {
+            get {
+                return ResourceManager.GetString("Btn_LoadSelectedProject", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Refresh List.
+        /// </summary>
+        public static string Btn_RefreshProjects {
+            get {
+                return ResourceManager.GetString("Btn_RefreshProjects", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to FeatureType.
         /// </summary>
         public static string Col_FeatureType {
@@ -75,6 +93,15 @@ namespace MechForge.Persistence.Properties {
         public static string Col_PartDiscriminator {
             get {
                 return ResourceManager.GetString("Col_PartDiscriminator", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Updated.
+        /// </summary>
+        public static string Col_Updated {
+            get {
+                return ResourceManager.GetString("Col_Updated", resourceCulture);
             }
         }
         
@@ -255,6 +282,15 @@ namespace MechForge.Persistence.Properties {
         public static string JsonStorageDescription {
             get {
                 return ResourceManager.GetString("JsonStorageDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Saved Projects (SQLite).
+        /// </summary>
+        public static string Storage_SavedProjectsTitle {
+            get {
+                return ResourceManager.GetString("Storage_SavedProjectsTitle", resourceCulture);
             }
         }
         

@@ -17,13 +17,18 @@ namespace MechForge.Wpf.ViewModels;
 
 public partial class MainViewModel : ObservableObject
 {
+    private const int StorageTabIndex = 4;
+
     private readonly IProjectStorage _fileStorage;
     private readonly EfCoreProjectStorage _dbStorage;
     private readonly ICadService _cadService;
     private readonly IFileDialogService _fileDialogs;
     private readonly AnalysisRunner _runner;
     private readonly ShaftValidationEngine _validator = new();
+    private readonly SemaphoreSlim _refreshLock = new(1, 1);
+
     private CancellationTokenSource? _cts;
+    private bool _isLoadingProject;
 
     [ObservableProperty] private MechanicalProject project = MechanicalProject.CreateDemo();
     [ObservableProperty] private Mechanism? selectedMechanism;
@@ -32,6 +37,9 @@ public partial class MainViewModel : ObservableObject
     [ObservableProperty] private ShaftStep? selectedStep;
     [ObservableProperty] private ShaftFeatureBase? selectedFeature;
     [ObservableProperty] private string editableName = string.Empty;
+
+    [ObservableProperty] private ObservableCollection<SavedProjectSummary> savedProjects = [];
+    [ObservableProperty] private SavedProjectSummary? selectedSavedProject;
 
     [ObservableProperty] private ObservableCollection<ShaftStep> shaftSteps = [];
     [ObservableProperty] private ObservableCollection<ShaftFeatureBase> stepFeatures = [];
@@ -93,6 +101,12 @@ public partial class MainViewModel : ObservableObject
             EditableName = value.Name;
     }
 
+    partial void OnSelectedTabIndexChanged(int value)
+    {
+        if (value == StorageTabIndex)
+            _ = RefreshSavedProjectsAsync();
+    }
+
     partial void OnSelectedShaftChanged(ShaftPart? value)
     {
         SyncStepsFromShaft(value);
@@ -144,6 +158,19 @@ public partial class MainViewModel : ObservableObject
         RebuildTree();
         RefreshBom();
         ValidateAndCalculate();
+        SyncSelectedSavedProject();
+    }
+
+    private void SyncSelectedSavedProject()
+    {
+        if (SavedProjects.Count == 0)
+        {
+            SelectedSavedProject = null;
+            return;
+        }
+
+        SelectedSavedProject = SavedProjects.FirstOrDefault(p => p.Id == Project.Id)
+            ?? SavedProjects.FirstOrDefault();
     }
 
     private void SyncStepsFromShaft(ShaftPart? shaft)
@@ -827,6 +854,7 @@ public partial class MainViewModel : ObservableObject
             if (dto is null) return;
             Project = dto.ToDomain();
             StoragePath = path;
+            LastSavedDisplay = Project.ModifiedAt.ToLocalTime().ToString("yyyy-MM-dd HH:mm:ss");
             StatusMessage = Resources.Status_JsonLoaded;
         }
         catch (Exception ex)
@@ -838,6 +866,10 @@ public partial class MainViewModel : ObservableObject
     [RelayCommand]
     private async Task SaveDatabaseAsync()
     {
+        if (_isLoadingProject) return;
+
+        _isLoadingProject = true;
+        IsBusy = true;
         try
         {
             Project.Touch();
@@ -845,32 +877,114 @@ public partial class MainViewModel : ObservableObject
             StoragePath = _dbStorage.Description;
             LastSavedDisplay = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
             StatusMessage = Resources.Status_DbSaved;
+            await RefreshSavedProjectsAsync();
         }
         catch (Exception ex)
         {
             var details = ex.InnerException?.Message ?? ex.Message;
             StatusMessage = string.Format(Resources.StatusFmt_DbSaveFailed, details);
         }
+        finally
+        {
+            IsBusy = false;
+            _isLoadingProject = false;
+        }
     }
 
     [RelayCommand]
     private async Task LoadDatabaseAsync()
     {
+        if (_isLoadingProject) return;
+
+        _isLoadingProject = true;
+        IsBusy = true;
         try
         {
             var dto = await _dbStorage.LoadAsync();
             if (dto is null)
             {
                 StatusMessage = Resources.Status_DbEmpty;
+                await RefreshSavedProjectsAsync();
                 return;
             }
+
             Project = dto.ToDomain();
             StoragePath = _dbStorage.Description;
+            LastSavedDisplay = Project.ModifiedAt.ToLocalTime().ToString("yyyy-MM-dd HH:mm:ss");
             StatusMessage = string.Format(Resources.StatusFmt_DbLoaded, Project.Name);
+            await RefreshSavedProjectsAsync();
         }
         catch (Exception ex)
         {
-            StatusMessage = string.Format(Resources.StatusFmt_DbLoadFailed, ex.Message);
+            var details = ex.InnerException?.Message ?? ex.Message;
+            StatusMessage = string.Format(Resources.StatusFmt_DbLoadFailed, details);
+        }
+        finally
+        {
+            IsBusy = false;
+            _isLoadingProject = false;
+        }
+    }
+
+    [RelayCommand]
+    private async Task RefreshSavedProjectsAsync()
+    {
+        await _refreshLock.WaitAsync();
+        try
+        {
+            var items = await _dbStorage.ListProjectsAsync();
+            SavedProjects = new ObservableCollection<SavedProjectSummary>(items);
+            SyncSelectedSavedProject();
+        }
+        catch (Exception ex)
+        {
+            var details = ex.InnerException?.Message ?? ex.Message;
+            StatusMessage = string.Format(Resources.StatusFmt_DbLoadFailed, details);
+        }
+        finally
+        {
+            _refreshLock.Release();
+        }
+    }
+
+    [RelayCommand]
+    private async Task LoadSelectedProjectAsync()
+    {
+        if (SelectedSavedProject is null)
+        {
+            await LoadDatabaseAsync();
+            return;
+        }
+
+        if (_isLoadingProject) return;
+
+        _isLoadingProject = true;
+        IsBusy = true;
+        try
+        {
+            var dto = await _dbStorage.LoadProjectAsync(SelectedSavedProject.Id);
+            if (dto is null)
+            {
+                StatusMessage = Resources.Status_DbEmpty;
+                await RefreshSavedProjectsAsync();
+                return;
+            }
+
+            Project = dto.ToDomain();
+            StoragePath = _dbStorage.Description;
+            LastSavedDisplay = Project.ModifiedAt.ToLocalTime().ToString("yyyy-MM-dd HH:mm:ss");
+            StatusMessage = string.Format(Resources.StatusFmt_DbLoaded, Project.Name);
+            await RefreshSavedProjectsAsync();
+        }
+        catch (Exception ex)
+        {
+            var details = ex.InnerException?.Message ?? ex.Message;
+            StatusMessage = string.Format(Resources.StatusFmt_DbLoadFailed, details);
+        }
+        finally
+        {
+            IsBusy = false;
+            _isLoadingProject = false;
         }
     }
 
@@ -992,6 +1106,47 @@ public partial class MainViewModel : ObservableObject
 
         File.WriteAllLines(path, lines);
         StatusMessage = string.Format(Resources.StatusFmt_BomExported, path);
+    }
+
+    [RelayCommand]
+    private async Task DeleteSelectedProjectAsync()
+    {
+        if (SelectedSavedProject is null)
+        {
+            StatusMessage = "Select a saved project to delete.";
+            return;
+        }
+
+        if (_isLoadingProject) return;
+
+        var toDelete = SelectedSavedProject;
+        _isLoadingProject = true;
+        IsBusy = true;
+
+        try
+        {
+            bool deleted = await _dbStorage.DeleteProjectAsync(toDelete.Id);
+            if (!deleted)
+            {
+                StatusMessage = $"Project '{toDelete.Name}' was not found in SQLite DB.";
+            }
+            else
+            {
+                StatusMessage = $"Deleted project '{toDelete.Name}' from SQLite DB.";
+            }
+
+            await RefreshSavedProjectsAsync();
+        }
+        catch (Exception ex)
+        {
+            var details = ex.InnerException?.Message ?? ex.Message;
+            StatusMessage = string.Format(Resources.StatusFmt_DbSaveFailed, details);
+        }
+        finally
+        {
+            IsBusy = false;
+            _isLoadingProject = false;
+        }
     }
 
     private static string EscapeCsv(string value)
