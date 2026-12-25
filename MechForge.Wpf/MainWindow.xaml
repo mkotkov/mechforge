@@ -231,7 +231,7 @@
 
             <!-- RIGHT WORKSPACE TABS -->
             <TabControl Grid.Column="2" SelectedIndex="{Binding SelectedTabIndex}" Background="Transparent" BorderThickness="0">
-                <!-- TAB 0: SHAFT DESIGNER (HERO CANVAS + EDITOR + VALIDATION/CAD OUTPUT) -->
+                <!-- TAB 0: SHAFT DESIGNER -->
                 <TabItem Header="{x:Static props:Resources.Tab_ShaftEditor}" Visibility="Collapsed">
                     <Grid>
                         <Grid.ColumnDefinitions>
@@ -240,7 +240,6 @@
                             <ColumnDefinition Width="320"/>
                         </Grid.ColumnDefinitions>
 
-                        <!-- CENTER COLUMN: 2D BLUEPRINT + STEPS TABLE + FEATURES -->
                         <Grid Grid.Column="0">
                             <Grid.RowDefinitions>
                                 <RowDefinition Height="240"/>
@@ -248,7 +247,6 @@
                                 <RowDefinition Height="*"/>
                             </Grid.RowDefinitions>
 
-                            <!-- HERO 2D BLUEPRINT CARD -->
                             <Border Grid.Row="0" Style="{StaticResource CardStyle}" Padding="10">
                                 <Grid>
                                     <controls:ShaftPreview Steps="{Binding ShaftSteps}"
@@ -256,7 +254,6 @@
                                                            ZoomFactor="{Binding PreviewZoom}"
                                                            RenderTick="{Binding PreviewRenderTick}"/>
 
-                                    <!-- Floating Zoom Controls -->
                                     <Border Background="#FFFFFF" BorderBrush="#CBD5E1" BorderThickness="1" CornerRadius="14"
                                             HorizontalAlignment="Left" VerticalAlignment="Top" Margin="8" Padding="4">
                                         <StackPanel>
@@ -273,11 +270,9 @@
                                 </Grid>
                             </Border>
 
-                            <!-- STEPS & FEATURES EDITOR CARD -->
                             <Border Grid.Row="2" Style="{StaticResource CardStyle}">
                                 <ScrollViewer VerticalScrollBarVisibility="Auto">
                                     <StackPanel>
-                                        <!-- Material & Load Inputs -->
                                         <WrapPanel Margin="0,0,0,8">
                                             <StackPanel Width="180" Margin="0,0,10,0">
                                                 <TextBlock Text="{x:Static props:Resources.Label_ShaftName}" FontSize="11.5" Foreground="{StaticResource TextSecondaryBrush}"/>
@@ -297,7 +292,6 @@
                                             </StackPanel>
                                         </WrapPanel>
 
-                                        <!-- Steps Table -->
                                         <DockPanel Margin="0,4">
                                             <TextBlock Text="{x:Static props:Resources.Section_SteppedGeometry}" FontWeight="Bold" FontSize="14" VerticalAlignment="Center"/>
                                             <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
@@ -325,7 +319,6 @@
                                             </DataGrid.Columns>
                                         </DataGrid>
 
-                                        <!-- Constructive Features for Selected Step -->
                                         <Border Background="#F8FAFC" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="8" Padding="10" Margin="0,10,0,0">
                                             <StackPanel>
                                                 <DockPanel>
@@ -357,7 +350,6 @@
                             </Border>
                         </Grid>
 
-                        <!-- RIGHT COLUMN: VALIDATION & SOLIDWORKS IMASSPROPERTY OUTPUT -->
                         <Grid Grid.Column="2">
                             <Grid.RowDefinitions>
                                 <RowDefinition Height="*"/>
@@ -365,7 +357,6 @@
                                 <RowDefinition Height="Auto"/>
                             </Grid.RowDefinitions>
 
-                            <!-- VALIDATION CARD -->
                             <Border Grid.Row="0" Style="{StaticResource CardStyle}">
                                 <DockPanel>
                                     <TextBlock DockPanel.Dock="Top" Text="{x:Static props:Resources.Section_Validation}" FontSize="15" FontWeight="Bold" Margin="0,0,0,8"/>
@@ -389,7 +380,6 @@
                                 </DockPanel>
                             </Border>
 
-                            <!-- SOLIDWORKS OUTPUT & IMASSPROPERTY CARD -->
                             <Border Grid.Row="2" Style="{StaticResource CardStyle}">
                                 <StackPanel>
                                     <TextBlock Text="{x:Static props:Resources.Section_SwMassProperty}" FontSize="15" FontWeight="Bold"/>
@@ -438,7 +428,6 @@
                                 </StackPanel>
                             </DockPanel>
 
-                            <!-- Rename Selected Mechanism / Element Bar -->
                             <Border Background="#F8FAFC" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="8" Padding="10" Margin="0,0,0,12">
                                 <DockPanel>
                                     <TextBlock Text="Rename selected:" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,10,0"/>
@@ -540,29 +529,85 @@
 
                 <!-- TAB 4: PROJECT & STORAGE (EF CORE SQLITE + ATOMIC JSON) -->
                 <TabItem Header="{x:Static props:Resources.TabHeader_Storage}" Visibility="Collapsed">
-                    <Border Style="{StaticResource CardStyle}">
-                        <StackPanel MaxWidth="760" HorizontalAlignment="Left">
-                            <TextBlock Text="{x:Static props:Resources.Storage_Title}" FontSize="20" FontWeight="Bold" Margin="0,0,0,6"/>
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <StackPanel MaxWidth="860" HorizontalAlignment="Left">
+                            <TextBlock Text="{x:Static props:Resources.Storage_Title}" FontSize="20" FontWeight="Bold" Margin="0,0,0,4"/>
                             <TextBlock Text="{x:Static props:Resources.Storage_Subtitle}" Foreground="{StaticResource TextSecondaryBrush}" TextWrapping="Wrap" Margin="0,0,0,14"/>
 
-                            <TextBlock Text="{x:Static props:Resources.Label_ProjectName}" FontWeight="SemiBold"/>
-                            <TextBox Text="{Binding Project.Name, UpdateSourceTrigger=PropertyChanged}"/>
+                            <!-- Card 1: Project Metadata -->
+                            <Border Style="{StaticResource CardStyle}" Margin="0,0,0,12">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="16"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
 
-                            <TextBlock Text="{x:Static props:Resources.Label_Author}" FontWeight="SemiBold"/>
-                            <TextBox Text="{Binding Project.Author, UpdateSourceTrigger=PropertyChanged}"/>
+                                    <StackPanel Grid.Column="0">
+                                        <TextBlock Text="{x:Static props:Resources.Label_ProjectName}" FontWeight="SemiBold" Margin="0,0,0,4"/>
+                                        <TextBox Text="{Binding Project.Name, UpdateSourceTrigger=PropertyChanged}"/>
+                                    </StackPanel>
 
-                            <WrapPanel Margin="0,12">
-                                <Button Content="{x:Static props:Resources.Btn_NewBlankProject}" Style="{StaticResource PrimaryPillButtonStyle}" Command="{Binding NewBlankProjectCommand}"/>
-                                <Button Content="{x:Static props:Resources.Btn_NewDemoProject}" Style="{StaticResource PillButtonStyle}" Command="{Binding NewProjectCommand}"/>
-                                <Button Content="{x:Static props:Resources.Btn_SaveJson}" Style="{StaticResource PillButtonStyle}" Command="{Binding SaveJsonCommand}"/>
-                                <Button Content="{x:Static props:Resources.Btn_OpenJson}" Style="{StaticResource PillButtonStyle}" Command="{Binding LoadJsonCommand}"/>
-                                <Button Content="{x:Static props:Resources.Btn_SaveDb}" Style="{StaticResource PrimaryPillButtonStyle}" Command="{Binding SaveDatabaseCommand}"/>
-                                <Button Content="{x:Static props:Resources.Btn_LoadDb}" Style="{StaticResource PillButtonStyle}" Command="{Binding LoadDatabaseCommand}"/>
-                            </WrapPanel>
+                                    <StackPanel Grid.Column="2">
+                                        <TextBlock Text="{x:Static props:Resources.Label_Author}" FontWeight="SemiBold" Margin="0,0,0,4"/>
+                                        <TextBox Text="{Binding Project.Author, UpdateSourceTrigger=PropertyChanged}"/>
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
 
-                            <TextBlock Text="{Binding StoragePath}" Foreground="{StaticResource TextSecondaryBrush}" TextWrapping="Wrap" Margin="0,6"/>
+                            <!-- Card 2: SQLite & JSON Actions -->
+                            <Border Style="{StaticResource CardStyle}" Margin="0,0,0,12">
+                                <StackPanel>
+                                    <TextBlock Text="Storage Actions" FontSize="15" FontWeight="Bold" Margin="0,0,0,10"/>
+
+                                    <UniformGrid Columns="2" Margin="0,0,0,10">
+                                        <Border Background="#F8FAFC" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="8" Padding="12" Margin="0,0,6,0">
+                                            <StackPanel>
+                                                <TextBlock Text="SQLite (EF Core)" FontWeight="SemiBold" FontSize="13"/>
+                                                <TextBlock Text="Normalized schema &amp; lazy CAD BLOBs" Foreground="{StaticResource TextSecondaryBrush}" FontSize="11.5" Margin="0,2,0,10"/>
+                                                <WrapPanel>
+                                                    <Button Content="{x:Static props:Resources.Btn_SaveDb}" Style="{StaticResource PrimaryPillButtonStyle}" Command="{Binding SaveDatabaseCommand}" Margin="0,0,6,6"/>
+                                                    <Button Content="{x:Static props:Resources.Btn_LoadDb}" Style="{StaticResource PillButtonStyle}" Command="{Binding LoadDatabaseCommand}" Margin="0,0,0,6"/>
+                                                </WrapPanel>
+                                            </StackPanel>
+                                        </Border>
+
+                                        <Border Background="#F8FAFC" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="8" Padding="12" Margin="6,0,0,0">
+                                            <StackPanel>
+                                                <TextBlock Text="JSON Snapshot" FontWeight="SemiBold" FontSize="13"/>
+                                                <TextBlock Text="Portable atomic export / import" Foreground="{StaticResource TextSecondaryBrush}" FontSize="11.5" Margin="0,2,0,10"/>
+                                                <WrapPanel>
+                                                    <Button Content="{x:Static props:Resources.Btn_SaveJson}" Style="{StaticResource PillButtonStyle}" Command="{Binding SaveJsonCommand}" Margin="0,0,6,6"/>
+                                                    <Button Content="{x:Static props:Resources.Btn_OpenJson}" Style="{StaticResource PillButtonStyle}" Command="{Binding LoadJsonCommand}" Margin="0,0,0,6"/>
+                                                </WrapPanel>
+                                            </StackPanel>
+                                        </Border>
+                                    </UniformGrid>
+
+                                    <Border Background="#F1F5F9" CornerRadius="6" Padding="10,7">
+                                        <DockPanel>
+                                            <TextBlock DockPanel.Dock="Right" Text="{Binding LastSavedDisplay}" Foreground="#64748B" FontSize="11.5" Margin="12,0,0,0"/>
+                                            <TextBlock Text="{Binding StoragePath}" Foreground="#334155" FontSize="12" TextWrapping="Wrap"/>
+                                        </DockPanel>
+                                    </Border>
+                                </StackPanel>
+                            </Border>
+
+                            <!-- Card 3: Project Templates -->
+                            <Border Style="{StaticResource CardStyle}">
+                                <DockPanel>
+                                    <StackPanel DockPanel.Dock="Left" VerticalAlignment="Center">
+                                        <TextBlock Text="Start Fresh" FontWeight="SemiBold" FontSize="13"/>
+                                        <TextBlock Text="Open a blank project or reload the demo assembly" Foreground="{StaticResource TextSecondaryBrush}" FontSize="11.5"/>
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                                        <Button Content="{x:Static props:Resources.Btn_NewBlankProject}" Style="{StaticResource PillButtonStyle}" Command="{Binding NewBlankProjectCommand}" Margin="0,0,8,0"/>
+                                        <Button Content="{x:Static props:Resources.Btn_NewDemoProject}" Style="{StaticResource PillButtonStyle}" Command="{Binding NewProjectCommand}"/>
+                                    </StackPanel>
+                                </DockPanel>
+                            </Border>
                         </StackPanel>
-                    </Border>
+                    </ScrollViewer>
                 </TabItem>
             </TabControl>
         </Grid>
