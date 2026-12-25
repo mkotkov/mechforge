@@ -46,6 +46,7 @@ public partial class MainViewModel : ObservableObject
     [ObservableProperty] private string statusMessage = Resources.Status_Ready;
     [ObservableProperty] private string analysisSummary = Resources.Status_NoAnalysisYet;
     [ObservableProperty] private string storagePath = Resources.Status_NotSavedYet;
+    [ObservableProperty] private string lastSavedDisplay = Resources.Dash;
     [ObservableProperty] private string searchQuery = string.Empty;
     [ObservableProperty] private double progress;
     [ObservableProperty] private double previewZoom = 1.0;
@@ -242,33 +243,19 @@ public partial class MainViewModel : ObservableObject
         EditableName = trimmed;
 
         if (SelectedTreeNode?.Model is Mechanism mech)
-        {
             mech.Name = trimmed;
-        }
         else if (SelectedTreeNode?.Model is SubAssembly asm)
-        {
             asm.Name = trimmed;
-        }
         else if (SelectedTreeNode?.Model is Part part)
-        {
             part.Name = trimmed;
-        }
         else if (SelectedTreeNode?.Model is ShaftStep treeStep)
-        {
             treeStep.Name = trimmed;
-        }
         else if (SelectedStep is not null && SelectedTabIndex == 0 && SelectedTreeNode is null)
-        {
             SelectedStep.Name = trimmed;
-        }
         else if (SelectedMechanism is not null)
-        {
             SelectedMechanism.Name = trimmed;
-        }
         else
-        {
             return;
-        }
 
         Project.Touch();
         OnPropertyChanged(nameof(SelectedMechanism));
@@ -819,6 +806,7 @@ public partial class MainViewModel : ObservableObject
             Project.Touch();
             await _fileStorage.SaveAsync(ProjectDto.FromDomain(Project), path);
             StoragePath = path;
+            LastSavedDisplay = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
             StatusMessage = Resources.Status_JsonSaved;
         }
         catch (Exception ex)
@@ -854,6 +842,8 @@ public partial class MainViewModel : ObservableObject
         {
             Project.Touch();
             await _dbStorage.SaveAsync(ProjectDto.FromDomain(Project));
+            StoragePath = _dbStorage.Description;
+            LastSavedDisplay = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
             StatusMessage = Resources.Status_DbSaved;
         }
         catch (Exception ex)
@@ -1054,7 +1044,6 @@ public partial class MainViewModel : ObservableObject
                 Resources.Badge_Mech,
                 mech);
 
-            // Show outgoing kinematic links under mechanism
             foreach (var conn in Project.Connections.Where(c => c.SourceMechanismId == mech.Id))
             {
                 var target = Project.Mechanisms.FirstOrDefault(t => t.Id == conn.TargetMechanismId);
