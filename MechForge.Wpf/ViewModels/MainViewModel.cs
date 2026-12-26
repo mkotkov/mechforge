@@ -32,6 +32,7 @@ public partial class MainViewModel : ObservableObject
 
     [ObservableProperty] private MechanicalProject project = MechanicalProject.CreateDemo();
     [ObservableProperty] private Mechanism? selectedMechanism;
+    [ObservableProperty] private MechanismSummaryRow? selectedMechanismSummary;
     [ObservableProperty] private SubAssembly? selectedAssembly;
     [ObservableProperty] private ShaftPart? selectedShaft;
     [ObservableProperty] private ShaftStep? selectedStep;
@@ -69,6 +70,10 @@ public partial class MainViewModel : ObservableObject
     [ObservableProperty] private string cadInertiaDisplay = Resources.Dash;
     [ObservableProperty] private string cadRebuildInfo = Resources.Status_NotGeneratedYet;
 
+    [ObservableProperty] private MechanismConnection? selectedConnection;
+    [ObservableProperty] private ObservableCollection<MechanismLinkRow> connectionRows = [];
+    [ObservableProperty] private MechanismLinkRow? selectedConnectionRow;
+
     public IReadOnlyList<MaterialSpec> AvailableMaterials => MaterialSpec.BuiltInMaterials;
     public string CadServiceStatus => _cadService.ServiceName;
     public bool IsCadConnected => _cadService.IsCadAvailable();
@@ -92,6 +97,11 @@ public partial class MainViewModel : ObservableObject
         InitializeSelectionFromProject(Project);
     }
 
+    public sealed record MechanismLinkRow(
+        MechanismConnection Connection,
+        string SourceName,
+        string TargetName);
+
     partial void OnProjectChanged(MechanicalProject value) => InitializeSelectionFromProject(value);
     partial void OnSearchQueryChanged(string value) => RebuildTree();
 
@@ -99,6 +109,38 @@ public partial class MainViewModel : ObservableObject
     {
         if (value is not null && SelectedTreeNode?.Model is Mechanism)
             EditableName = value.Name;
+
+        if (value is null)
+        {
+            SelectedMechanismSummary = null;
+            return;
+        }
+
+        var matchingSummary = MechanismSummaries.FirstOrDefault(s => s.Code == value.Code);
+        if (matchingSummary is not null && !ReferenceEquals(SelectedMechanismSummary, matchingSummary))
+            SelectedMechanismSummary = matchingSummary;
+    }
+
+    partial void OnSelectedMechanismSummaryChanged(MechanismSummaryRow? value)
+    {
+        if (value is null)
+            return;
+
+        var mech = Project.Mechanisms.FirstOrDefault(m => m.Code == value.Code);
+        if (mech is not null && !ReferenceEquals(SelectedMechanism, mech))
+        {
+            SelectedMechanism = mech;
+            SelectedAssembly = mech.Assemblies.FirstOrDefault();
+            var firstShaft = mech.Assemblies.SelectMany(a => a.Parts).OfType<ShaftPart>().FirstOrDefault();
+            if (firstShaft is not null)
+                SelectedShaft = firstShaft;
+            EditableName = mech.Name;
+        }
+    }
+
+    partial void OnSelectedConnectionRowChanged(MechanismLinkRow? value)
+    {
+        SelectedConnection = value?.Connection;
     }
 
     partial void OnSelectedTabIndexChanged(int value)
@@ -139,12 +181,14 @@ public partial class MainViewModel : ObservableObject
         Part p => p.Name,
         ShaftStep s => s.Name,
         ShaftFeatureBase f => f.Summary,
+        MechanismConnection c => $"{c.Type} ({c.GearRatio:F2})",
         _ => null
     };
 
     private void InitializeSelectionFromProject(MechanicalProject proj)
     {
         SelectedTreeNode = null;
+        SelectedConnection = proj.Connections.FirstOrDefault();
         SelectedMechanism = proj.Mechanisms.FirstOrDefault();
         SelectedAssembly = SelectedMechanism?.Assemblies.FirstOrDefault();
         SelectedShaft = proj.Mechanisms
@@ -362,6 +406,8 @@ public partial class MainViewModel : ObservableObject
 
             case MechanismConnection conn:
                 Project.Connections.Remove(conn);
+                if (SelectedConnection == conn)
+                    SelectedConnection = Project.Connections.FirstOrDefault();
                 StatusMessage = Resources.Status_DeletedLink;
                 break;
 
@@ -489,19 +535,65 @@ public partial class MainViewModel : ObservableObject
             return;
         }
 
-        var source = Project.Mechanisms[0];
-        var target = Project.Mechanisms[1];
-        Project.Connections.Add(new MechanismConnection
+        var source = SelectedMechanism ?? Project.Mechanisms[0];
+        int sourceIdx = Project.Mechanisms.IndexOf(source);
+        if (sourceIdx < 0) sourceIdx = 0;
+
+        var target = Project.Mechanisms
+            .Skip(sourceIdx + 1)
+            .FirstOrDefault(m => m.Id != source.Id)
+            ?? Project.Mechanisms.FirstOrDefault(m => m.Id != source.Id);
+
+        if (target is null)
+            return;
+
+        var connection = new MechanismConnection
         {
             SourceMechanismId = source.Id,
             TargetMechanismId = target.Id,
             Type = ConnectionType.GearMesh,
             GearRatio = 2.5,
             Efficiency = 0.97
-        });
+        };
+
+        Project.Connections.Add(connection);
+        SelectedConnection = connection;
         Project.Touch();
+        RefreshConnectionRows();
         RebuildTree();
         StatusMessage = string.Format(Resources.StatusFmt_AddedLink, source.Name, target.Name);
+    }
+
+    [RelayCommand]
+    private void RemoveSelectedConnection()
+    {
+        var targetConnection = SelectedConnectionRow?.Connection ?? SelectedConnection;
+        if (targetConnection is null)
+        {
+            StatusMessage = "Select a kinematic link to remove.";
+            return;
+        }
+
+        Project.Connections.Remove(targetConnection);
+        SelectedConnection = Project.Connections.FirstOrDefault();
+        Project.Touch();
+        RefreshConnectionRows();
+        RebuildTree();
+        StatusMessage = Resources.Status_DeletedLink;
+    }
+
+    private void RefreshConnectionRows()
+    {
+        var namesById = Project.Mechanisms.ToDictionary(m => m.Id, m => m.Name);
+        var rows = Project.Connections.Select(c => new MechanismLinkRow(
+            c,
+            namesById.GetValueOrDefault(c.SourceMechanismId, c.SourceMechanismId.ToString()[..8]),
+            namesById.GetValueOrDefault(c.TargetMechanismId, c.TargetMechanismId.ToString()[..8])));
+
+        ConnectionRows = new ObservableCollection<MechanismLinkRow>(rows);
+        SelectedConnectionRow = ConnectionRows.FirstOrDefault(r => r.Connection == SelectedConnection)
+            ?? ConnectionRows.FirstOrDefault();
+        SelectedConnection = SelectedConnectionRow?.Connection;
     }
 
     [RelayCommand]
@@ -1083,6 +1175,12 @@ public partial class MainViewModel : ObservableObject
             m.TotalMassKg));
 
         MechanismSummaries = new ObservableCollection<MechanismSummaryRow>(mechRows);
+        SelectedMechanismSummary = SelectedMechanism is null
+            ? MechanismSummaries.FirstOrDefault()
+            : MechanismSummaries.FirstOrDefault(s => s.Code == SelectedMechanism.Code)
+              ?? MechanismSummaries.FirstOrDefault();
+
+        RefreshConnectionRows();
     }
 
     [RelayCommand]
@@ -1179,6 +1277,11 @@ public partial class MainViewModel : ObservableObject
 
             case ShaftPart shaft:
                 SelectedShaft = shaft;
+                break;
+
+            case MechanismConnection conn:
+                SelectedConnection = conn;
+                SelectedConnectionRow = ConnectionRows.FirstOrDefault(r => r.Connection == conn);
                 break;
         }
     }

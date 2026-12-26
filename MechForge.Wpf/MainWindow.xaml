@@ -1,6 +1,7 @@
 <Window x:Class="MechForge.Wpf.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:MechForge.Wpf"
         xmlns:controls="clr-namespace:MechForge.Wpf.Controls"
         xmlns:features="clr-namespace:MechForge.Core.Domain.Features;assembly=MechForge.Core"
         xmlns:props="clr-namespace:MechForge.Wpf.Properties"
@@ -9,6 +10,8 @@
         Background="{StaticResource AppBackgroundBrush}">
 
     <Window.Resources>
+        <local:IndexPlusOneConverter x:Key="IndexPlusOneConverter"/>
+
         <Style x:Key="TopNavTabButtonStyle" TargetType="Button" BasedOn="{StaticResource PillButtonStyle}">
             <Setter Property="Background" Value="#FFFFFF"/>
             <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}"/>
@@ -205,14 +208,31 @@
                         </UniformGrid>
                     </StackPanel>
 
-                    <TreeView ItemsSource="{Binding MechanismNodes}" SelectedItemChanged="TreeView_SelectedItemChanged" BorderThickness="0" Background="Transparent">
+                    <TreeView ItemsSource="{Binding MechanismNodes}"
+                              SelectedItemChanged="TreeView_SelectedItemChanged"
+                              BorderThickness="0"
+                              Background="Transparent">
                         <TreeView.ItemContainerStyle>
                             <Style TargetType="TreeViewItem">
                                 <Setter Property="IsExpanded" Value="True"/>
                                 <Setter Property="Padding" Value="2,3"/>
+                                <Setter Property="Background" Value="Transparent"/>
+                                <Setter Property="BorderBrush" Value="Transparent"/>
+                                <Setter Property="BorderThickness" Value="1"/>
+                                <Style.Triggers>
+                                    <Trigger Property="IsSelected" Value="True">
+                                        <Setter Property="Background" Value="#EFF6FF"/>
+                                        <Setter Property="BorderBrush" Value="#93C5FD"/>
+                                    </Trigger>
+                                </Style.Triggers>
                             </Style>
                         </TreeView.ItemContainerStyle>
                         <TreeView.Resources>
+                            <SolidColorBrush x:Key="{x:Static SystemColors.HighlightBrushKey}" Color="#EFF6FF"/>
+                            <SolidColorBrush x:Key="{x:Static SystemColors.HighlightTextBrushKey}" Color="#0F172A"/>
+                            <SolidColorBrush x:Key="{x:Static SystemColors.InactiveSelectionHighlightBrushKey}" Color="#EFF6FF"/>
+                            <SolidColorBrush x:Key="{x:Static SystemColors.InactiveSelectionHighlightTextBrushKey}" Color="#0F172A"/>
+
                             <HierarchicalDataTemplate DataType="{x:Type controls:ProjectTreeNode}" ItemsSource="{Binding Children}">
                                 <StackPanel Margin="2,2">
                                     <StackPanel Orientation="Horizontal">
@@ -221,7 +241,21 @@
                                         </Border>
                                         <TextBlock Text="{Binding Title}" FontWeight="SemiBold" FontSize="12.5" Foreground="#0F172A"/>
                                     </StackPanel>
-                                    <TextBlock Text="{Binding Subtitle}" FontSize="11" Foreground="#64748B" Margin="2,1,0,0"/>
+                                    <TextBlock x:Name="SubtitleText"
+                                               Text="{Binding Subtitle}"
+                                               FontSize="11"
+                                               Margin="2,1,0,0">
+                                        <TextBlock.Style>
+                                            <Style TargetType="TextBlock">
+                                                <Setter Property="Foreground" Value="#64748B"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding IsSelected, RelativeSource={RelativeSource AncestorType=TreeViewItem}}" Value="True">
+                                                        <Setter Property="Foreground" Value="#334155"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </TextBlock.Style>
+                                    </TextBlock>
                                 </StackPanel>
                             </HierarchicalDataTemplate>
                         </TreeView.Resources>
@@ -308,10 +342,18 @@
                                                   AutoGenerateColumns="False"
                                                   CanUserAddRows="False"
                                                   HeadersVisibility="Column"
+                                                  AlternationCount="1000"
                                                   MinHeight="145"
                                                   CellEditEnding="DataGrid_CellEditEnding">
                                             <DataGrid.Columns>
-                                                <DataGridTextColumn Header="{x:Static props:Resources.Col_Index}" Binding="{Binding OrderIndex}" IsReadOnly="True" Width="35"/>
+                                                <DataGridTemplateColumn Header="{x:Static props:Resources.Col_Index}" Width="40" IsReadOnly="True">
+                                                    <DataGridTemplateColumn.CellTemplate>
+                                                        <DataTemplate>
+                                                            <TextBlock Text="{Binding RelativeSource={RelativeSource AncestorType=DataGridRow}, Path=AlternationIndex, Converter={StaticResource IndexPlusOneConverter}}"
+                                                                       HorizontalAlignment="Center"/>
+                                                        </DataTemplate>
+                                                    </DataGridTemplateColumn.CellTemplate>
+                                                </DataGridTemplateColumn>
                                                 <DataGridTextColumn Header="{x:Static props:Resources.Col_StepName}" Binding="{Binding Name, UpdateSourceTrigger=PropertyChanged}" Width="2*"/>
                                                 <DataGridTextColumn Header="{x:Static props:Resources.Col_Diameter}" Binding="{Binding DiameterMm}" Width="*"/>
                                                 <DataGridTextColumn Header="{x:Static props:Resources.Col_Length}" Binding="{Binding LengthMm}" Width="*"/>
@@ -423,8 +465,17 @@
                                     <TextBlock Text="{x:Static props:Resources.Mech_Subtitle}" Foreground="{StaticResource TextSecondaryBrush}"/>
                                 </StackPanel>
                                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-                                    <Button Content="{x:Static props:Resources.Btn_AddKinematicLink}" Style="{StaticResource PillButtonStyle}" Command="{Binding AddMechanismConnectionCommand}"/>
-                                    <Button Content="{x:Static props:Resources.Btn_PropagateTorques}" Style="{StaticResource PrimaryPillButtonStyle}" Command="{Binding PropagateTorquesCommand}"/>
+                                    <Button Content="{x:Static props:Resources.Btn_AddKinematicLink}"
+                                            Style="{StaticResource PillButtonStyle}"
+                                            Command="{Binding AddMechanismConnectionCommand}"
+                                            Margin="0,0,6,0"/>
+                                    <Button Content="Remove Link"
+                                            Style="{StaticResource PillButtonStyle}"
+                                            Command="{Binding RemoveSelectedConnectionCommand}"
+                                            Margin="0,0,6,0"/>
+                                    <Button Content="{x:Static props:Resources.Btn_PropagateTorques}"
+                                            Style="{StaticResource PrimaryPillButtonStyle}"
+                                            Command="{Binding PropagateTorquesCommand}"/>
                                 </StackPanel>
                             </DockPanel>
 
@@ -445,7 +496,13 @@
                                 </DockPanel>
                             </Border>
 
-                            <DataGrid ItemsSource="{Binding MechanismSummaries}" AutoGenerateColumns="False" IsReadOnly="True" MinHeight="180" Margin="0,0,0,16">
+                            <DataGrid ItemsSource="{Binding MechanismSummaries}"
+                                      SelectedItem="{Binding SelectedMechanismSummary, Mode=TwoWay}"
+                                      SelectionMode="Single"
+                                      AutoGenerateColumns="False"
+                                      IsReadOnly="True"
+                                      MinHeight="180"
+                                      Margin="0,0,0,16">
                                 <DataGrid.Columns>
                                     <DataGridTextColumn Header="{x:Static props:Resources.Col_Code}" Binding="{Binding Code}" Width="90"/>
                                     <DataGridTextColumn Header="{x:Static props:Resources.Col_Mechanism}" Binding="{Binding MechanismName}" Width="2*"/>
@@ -458,11 +515,21 @@
                             </DataGrid>
 
                             <TextBlock Text="{x:Static props:Resources.Section_KinematicLinks}" FontSize="15" FontWeight="Bold" Margin="0,0,0,6"/>
-                            <DataGrid ItemsSource="{Binding Project.Connections}" AutoGenerateColumns="False" CanUserAddRows="False" MinHeight="140">
+                            <DataGrid ItemsSource="{Binding ConnectionRows}"
+                                      SelectedItem="{Binding SelectedConnectionRow, Mode=TwoWay}"
+                                      SelectionMode="Single"
+                                      AutoGenerateColumns="False"
+                                      CanUserAddRows="False"
+                                      MinHeight="140">
                                 <DataGrid.Columns>
-                                    <DataGridComboBoxColumn Header="{x:Static props:Resources.Col_ConnectionType}" SelectedItemBinding="{Binding Type}" ItemsSource="{x:Static controls:EnumLists.ConnectionTypes}" Width="*"/>
-                                    <DataGridTextColumn Header="{x:Static props:Resources.Col_GearRatio}" Binding="{Binding GearRatio}" Width="*"/>
-                                    <DataGridTextColumn Header="{x:Static props:Resources.Col_Efficiency}" Binding="{Binding Efficiency}" Width="*"/>
+                                    <DataGridTextColumn Header="From" Binding="{Binding SourceName}" IsReadOnly="True" Width="1.6*"/>
+                                    <DataGridTextColumn Header="To" Binding="{Binding TargetName}" IsReadOnly="True" Width="1.6*"/>
+                                    <DataGridComboBoxColumn Header="{x:Static props:Resources.Col_ConnectionType}"
+                                                            SelectedItemBinding="{Binding Connection.Type}"
+                                                            ItemsSource="{x:Static controls:EnumLists.ConnectionTypes}"
+                                                            Width="1.2*"/>
+                                    <DataGridTextColumn Header="{x:Static props:Resources.Col_GearRatio}" Binding="{Binding Connection.GearRatio}" Width="*"/>
+                                    <DataGridTextColumn Header="{x:Static props:Resources.Col_Efficiency}" Binding="{Binding Connection.Efficiency}" Width="*"/>
                                 </DataGrid.Columns>
                             </DataGrid>
                         </StackPanel>
@@ -598,7 +665,7 @@
                                 <DockPanel>
                                     <DockPanel DockPanel.Dock="Top" Margin="0,0,0,8">
                                         <TextBlock Text="{x:Static props:Resources.Storage_SavedProjectsTitle}" FontSize="15" FontWeight="Bold" VerticalAlignment="Center"/>
-                                        
+
                                         <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
                                             <Button Content="{x:Static props:Resources.Btn_RefreshProjects}"
                                                     Style="{StaticResource PillButtonStyle}"
@@ -612,7 +679,6 @@
                                                     Style="{StaticResource PrimaryPillButtonStyle}"
                                                     Command="{Binding LoadSelectedProjectCommand}"/>
                                         </StackPanel>
-                                      
                                     </DockPanel>
 
                                     <DataGrid ItemsSource="{Binding SavedProjects}"

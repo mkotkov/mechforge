@@ -1,5 +1,7 @@
+using System.Globalization;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Data;
 using MechForge.Wpf.Controls;
 using MechForge.Wpf.ViewModels;
 
@@ -30,4 +32,13 @@ public partial class MainWindow : Window
         if (DataContext is MainViewModel vm)
             Dispatcher.BeginInvoke(() => vm.ValidateAndCalculateCommand.Execute(null));
     }
+}
+
+public sealed class IndexPlusOneConverter : IValueConverter
+{
+    public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
+        => value is int idx ? idx + 1 : value;
+
+    public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
+        => Binding.DoNothing;
 }
