@@ -1,4 +1,4 @@
-using CommunityToolkit.Mvvm.ComponentModel;
+﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using MechForge.Core.Analysis;
 using MechForge.Core.Contracts;
@@ -74,6 +74,23 @@ public partial class MainViewModel : ObservableObject
     [ObservableProperty] private ObservableCollection<MechanismLinkRow> connectionRows = [];
     [ObservableProperty] private MechanismLinkRow? selectedConnectionRow;
 
+    [ObservableProperty] private Mechanism? linkSourceMechanism;
+    [ObservableProperty] private Mechanism? linkTargetMechanism;
+    [ObservableProperty] private ConnectionType newLinkType = ConnectionType.GearMesh;
+    [ObservableProperty] private double newLinkGearRatio = 2.5;
+    [ObservableProperty] private double newLinkEfficiency = 0.97;
+
+    [ObservableProperty] private ObservableCollection<KinematicFlowNode> kinematicFlowNodes = [];
+    [ObservableProperty] private KinematicFlowNode? selectedFlowNode;
+    [ObservableProperty] private ObservableCollection<KinematicFlowCard> kinematicFlowCards = [];
+
+    [ObservableProperty] private ObservableCollection<Mechanism> availableMechanisms = [];
+
+    [ObservableProperty] private ObservableCollection<KinematicGraphNode> graphNodes = [];
+    [ObservableProperty] private ObservableCollection<KinematicGraphEdge> graphEdges = [];
+    [ObservableProperty] private double graphCanvasWidth = 600;
+    [ObservableProperty] private double graphCanvasHeight = 220;
+
     public IReadOnlyList<MaterialSpec> AvailableMaterials => MaterialSpec.BuiltInMaterials;
     public string CadServiceStatus => _cadService.ServiceName;
     public bool IsCadConnected => _cadService.IsCadAvailable();
@@ -102,6 +119,27 @@ public partial class MainViewModel : ObservableObject
         string SourceName,
         string TargetName);
 
+    public sealed record KinematicFlowNode(
+        string Title,
+        string Subtitle,
+        string Badge,
+        bool IsCycle,
+        Mechanism? Mechanism,
+        MechanismConnection? Connection,
+        ObservableCollection<KinematicFlowNode> Children);
+
+    public sealed record KinematicFlowCard(
+        string Code,
+        string Name,
+        string PowerText,
+        string TorqueText,
+        bool IsCycle,
+        bool HasIncomingArrow,
+        string ArrowType,
+        string ArrowParams,
+        Mechanism? Mechanism,
+        MechanismConnection? Connection);
+
     partial void OnProjectChanged(MechanicalProject value) => InitializeSelectionFromProject(value);
     partial void OnSearchQueryChanged(string value) => RebuildTree();
 
@@ -109,6 +147,9 @@ public partial class MainViewModel : ObservableObject
     {
         if (value is not null && SelectedTreeNode?.Model is Mechanism)
             EditableName = value.Name;
+
+        if (value is not null && LinkSourceMechanism is null)
+            LinkSourceMechanism = value;
 
         if (value is null)
         {
@@ -141,6 +182,55 @@ public partial class MainViewModel : ObservableObject
     partial void OnSelectedConnectionRowChanged(MechanismLinkRow? value)
     {
         SelectedConnection = value?.Connection;
+    }
+
+    partial void OnSelectedFlowNodeChanged(KinematicFlowNode? value)
+    {
+        if (value is null)
+            return;
+
+        if (value.Connection is not null)
+        {
+            SelectedConnection = value.Connection;
+            SelectedConnectionRow = ConnectionRows.FirstOrDefault(r => r.Connection == value.Connection);
+            return;
+        }
+
+        if (value.Mechanism is not null)
+            SelectedMechanism = value.Mechanism;
+    }
+
+    [RelayCommand]
+    private void SelectFlowCard(KinematicFlowCard? card)
+    {
+        if (card is null)
+            return;
+
+        if (card.Connection is not null)
+        {
+            SelectedConnection = card.Connection;
+            SelectedConnectionRow = ConnectionRows.FirstOrDefault(r => r.Connection == card.Connection);
+            return;
+        }
+
+        if (card.Mechanism is not null)
+            SelectedMechanism = card.Mechanism;
+    }
+
+    private void RefreshMechanismOptions()
+    {
+        var previousSourceId = LinkSourceMechanism?.Id;
+        var previousTargetId = LinkTargetMechanism?.Id;
+
+        AvailableMechanisms = new ObservableCollection<Mechanism>(Project.Mechanisms);
+
+        LinkSourceMechanism = AvailableMechanisms.FirstOrDefault(m => m.Id == previousSourceId)
+            ?? SelectedMechanism
+            ?? AvailableMechanisms.FirstOrDefault();
+
+        LinkTargetMechanism = AvailableMechanisms.FirstOrDefault(m =>
+            m.Id == previousTargetId && m.Id != LinkSourceMechanism?.Id)
+            ?? AvailableMechanisms.FirstOrDefault(m => m.Id != LinkSourceMechanism?.Id);
     }
 
     partial void OnSelectedTabIndexChanged(int value)
@@ -201,6 +291,7 @@ public partial class MainViewModel : ObservableObject
 
         RebuildTree();
         RefreshBom();
+        RefreshMechanismOptions();
         ValidateAndCalculate();
         SyncSelectedSavedProject();
     }
@@ -286,13 +377,13 @@ public partial class MainViewModel : ObservableObject
         }
     }
 
-    // --- Navigation & Zoom Commands ---
+    // Navigation and zoom commands
     [RelayCommand] private void SelectTab(string indexStr) { if (int.TryParse(indexStr, out int idx)) SelectedTabIndex = idx; }
     [RelayCommand] private void ZoomIn() => PreviewZoom = Math.Min(2.5, Math.Round(PreviewZoom + 0.15, 2));
     [RelayCommand] private void ZoomOut() => PreviewZoom = Math.Max(0.5, Math.Round(PreviewZoom - 0.15, 2));
     [RelayCommand] private void ZoomReset() => PreviewZoom = 1.0;
 
-    // --- BOM Tree & Hierarchy Commands ---
+    // BOM tree and hierarchy commands
     [RelayCommand]
     private void NewProject()
     {
@@ -336,6 +427,7 @@ public partial class MainViewModel : ObservableObject
         PreviewRenderTick++;
         RebuildTree();
         RefreshBom();
+        RefreshMechanismOptions();
         StatusMessage = $"Renamed to '{trimmed}'.";
     }
 
@@ -372,6 +464,7 @@ public partial class MainViewModel : ObservableObject
                     SelectedAssembly = SelectedMechanism?.Assemblies.FirstOrDefault();
                     SelectedShaft = SelectedMechanism?.Assemblies.SelectMany(a => a.Parts).OfType<ShaftPart>().FirstOrDefault();
                 }
+                RefreshMechanismOptions();
                 StatusMessage = string.Format(Resources.StatusFmt_DeletedMechanism, mech.Name);
                 break;
 
@@ -426,21 +519,78 @@ public partial class MainViewModel : ObservableObject
     [RelayCommand]
     private void AddMechanism()
     {
+        string code = GenerateUniqueMechanismCode();
         int index = Project.Mechanisms.Count + 1;
         var mech = new Mechanism
         {
             Name = string.Format(Resources.Fmt_MechanismName, index),
-            Code = string.Format(Resources.Fmt_MechanismCode, index),
+            Code = code,
             InputPowerKw = 11.0,
             InputRpm = 1450.0
         };
         Project.Mechanisms.Add(mech);
         SelectedMechanism = mech;
         EditableName = mech.Name;
+        RefreshMechanismOptions();
         Project.Touch();
         RebuildTree();
         RefreshBom();
         StatusMessage = string.Format(Resources.StatusFmt_AddedMechanism, mech.Name);
+    }
+
+    [RelayCommand]
+    private void ReplaceSelectedMechanism()
+    {
+        var oldMech = SelectedMechanism;
+        if (oldMech is null)
+        {
+            StatusMessage = "Select a mechanism to replace.";
+            return;
+        }
+
+        string nextCode = GenerateUniqueMechanismCode();
+        var replacement = new Mechanism
+        {
+            Name = $"{oldMech.Name} (Replacement)",
+            Code = nextCode,
+            InputPowerKw = oldMech.InputPowerKw,
+            InputRpm = oldMech.InputRpm,
+            Assemblies = oldMech.Assemblies
+        };
+
+        int oldIndex = Project.Mechanisms.IndexOf(oldMech);
+        Project.Mechanisms.Remove(oldMech);
+        if (oldIndex >= 0 && oldIndex <= Project.Mechanisms.Count)
+            Project.Mechanisms.Insert(oldIndex, replacement);
+        else
+            Project.Mechanisms.Add(replacement);
+
+        foreach (var conn in Project.Connections)
+        {
+            if (conn.SourceMechanismId == oldMech.Id)
+                conn.SourceMechanismId = replacement.Id;
+            if (conn.TargetMechanismId == oldMech.Id)
+                conn.TargetMechanismId = replacement.Id;
+        }
+
+        // Remove self-loops and duplicate directed edges after remapping
+        Project.Connections = Project.Connections
+            .Where(c => c.SourceMechanismId != c.TargetMechanismId)
+            .GroupBy(c => (c.SourceMechanismId, c.TargetMechanismId))
+            .Select(g => g.First())
+            .ToList();
+
+        SelectedMechanism = replacement;
+        SelectedAssembly = replacement.Assemblies.FirstOrDefault();
+        SelectedShaft = replacement.Assemblies.SelectMany(a => a.Parts).OfType<ShaftPart>().FirstOrDefault();
+        EditableName = replacement.Name;
+        RefreshMechanismOptions();
+
+        Project.Touch();
+        RebuildTree();
+        RefreshBom();
+        ValidateAndCalculate();
+        StatusMessage = $"Replaced '{oldMech.Name}' with '{replacement.Name}' and preserved kinematic links.";
     }
 
     [RelayCommand]
@@ -535,25 +685,46 @@ public partial class MainViewModel : ObservableObject
             return;
         }
 
-        var source = SelectedMechanism ?? Project.Mechanisms[0];
-        int sourceIdx = Project.Mechanisms.IndexOf(source);
-        if (sourceIdx < 0) sourceIdx = 0;
+        Mechanism source;
+        Mechanism? target;
 
-        var target = Project.Mechanisms
-            .Skip(sourceIdx + 1)
-            .FirstOrDefault(m => m.Id != source.Id)
-            ?? Project.Mechanisms.FirstOrDefault(m => m.Id != source.Id);
+        if (LinkSourceMechanism is not null && LinkTargetMechanism is not null)
+        {
+            source = LinkSourceMechanism;
+            target = LinkTargetMechanism;
 
-        if (target is null)
-            return;
+            if (!CanAddDirectedLink(source.Id, target.Id, out string reason))
+            {
+                StatusMessage = reason;
+                return;
+            }
+        }
+        else
+        {
+            source = SelectedMechanism ?? Project.Mechanisms[0];
+
+            // Pick the first candidate that avoids self-loops, duplicates, and cycles
+            target = Project.Mechanisms
+                .Where(m => m.Id != source.Id)
+                .FirstOrDefault(m => CanAddDirectedLink(source.Id, m.Id, out _));
+
+            if (target is null)
+            {
+                StatusMessage = $"No valid acyclic target left for '{source.Name}'.";
+                return;
+            }
+        }
+
+        double ratio = NewLinkGearRatio > 0 ? NewLinkGearRatio : 1.0;
+        double efficiency = Math.Clamp(NewLinkEfficiency, 0.05, 1.0);
 
         var connection = new MechanismConnection
         {
             SourceMechanismId = source.Id,
             TargetMechanismId = target.Id,
-            Type = ConnectionType.GearMesh,
-            GearRatio = 2.5,
-            Efficiency = 0.97
+            Type = NewLinkType,
+            GearRatio = ratio,
+            Efficiency = efficiency
         };
 
         Project.Connections.Add(connection);
@@ -562,6 +733,64 @@ public partial class MainViewModel : ObservableObject
         RefreshConnectionRows();
         RebuildTree();
         StatusMessage = string.Format(Resources.StatusFmt_AddedLink, source.Name, target.Name);
+    }
+
+    private bool CanAddDirectedLink(Guid sourceId, Guid targetId, out string reason)
+    {
+        if (sourceId == targetId)
+        {
+            reason = "Self-loop is not allowed.";
+            return false;
+        }
+
+        bool duplicateExists = Project.Connections.Any(c =>
+            c.SourceMechanismId == sourceId && c.TargetMechanismId == targetId);
+        if (duplicateExists)
+        {
+            reason = "A link between these two mechanisms already exists.";
+            return false;
+        }
+
+        // Reject if source is reachable from target, which would form a cycle
+        if (IsReachable(startId: targetId, goalId: sourceId))
+        {
+            reason = "Cyclic kinematic connections are not allowed.";
+            return false;
+        }
+
+        reason = string.Empty;
+        return true;
+    }
+
+    private bool IsReachable(Guid startId, Guid goalId)
+    {
+        if (startId == goalId)
+            return true;
+
+        var visited = new HashSet<Guid>();
+        var queue = new Queue<Guid>();
+        queue.Enqueue(startId);
+
+        while (queue.Count > 0)
+        {
+            var current = queue.Dequeue();
+            if (!visited.Add(current))
+                continue;
+
+            foreach (var conn in Project.Connections)
+            {
+                if (conn.SourceMechanismId != current)
+                    continue;
+
+                if (conn.TargetMechanismId == goalId)
+                    return true;
+
+                if (!visited.Contains(conn.TargetMechanismId))
+                    queue.Enqueue(conn.TargetMechanismId);
+            }
+        }
+
+        return false;
     }
 
     [RelayCommand]
@@ -594,6 +823,146 @@ public partial class MainViewModel : ObservableObject
         SelectedConnectionRow = ConnectionRows.FirstOrDefault(r => r.Connection == SelectedConnection)
             ?? ConnectionRows.FirstOrDefault();
         SelectedConnection = SelectedConnectionRow?.Connection;
+
+        RebuildKinematicFlow();
+    }
+
+    private string GenerateUniqueMechanismCode()
+    {
+        var used = Project.Mechanisms.Select(m => m.Code).ToHashSet(StringComparer.OrdinalIgnoreCase);
+        int i = Project.Mechanisms.Count + 1;
+        while (true)
+        {
+            string candidate = string.Format(Resources.Fmt_MechanismCode, i++);
+            if (!used.Contains(candidate))
+                return candidate;
+        }
+    }
+
+    private void RebuildKinematicFlow()
+    {
+        var byId = Project.Mechanisms.ToDictionary(m => m.Id);
+        var incomingTargets = Project.Connections.Select(c => c.TargetMechanismId).ToHashSet();
+
+        var roots = Project.Mechanisms
+            .Where(m => !incomingTargets.Contains(m.Id))
+            .ToList();
+
+        var globalVisited = new HashSet<Guid>();
+        var cards = new List<KinematicFlowCard>();
+        var treeRoots = new ObservableCollection<KinematicFlowNode>();
+
+        void Traverse(Mechanism mech, MechanismConnection? incoming, HashSet<Guid> pathVisited, bool isCycle)
+        {
+            bool showArrow = incoming is not null;
+            string arrowType = incoming?.Type.ToString() ?? string.Empty;
+            string arrowParams = incoming is null ? string.Empty : $"i={incoming.GearRatio:F2} · η={incoming.Efficiency:F2}";
+
+            cards.Add(new KinematicFlowCard(
+                mech.Code,
+                mech.Name,
+                $"{mech.InputPowerKw:F1} kW",
+                $"{mech.CalculateInputTorque().NewtonMeters:F1} N·m",
+                isCycle,
+                showArrow,
+                arrowType,
+                arrowParams,
+                mech,
+                incoming));
+
+            if (isCycle || !pathVisited.Add(mech.Id))
+                return;
+
+            globalVisited.Add(mech.Id);
+
+            foreach (var conn in Project.Connections.Where(c => c.SourceMechanismId == mech.Id))
+            {
+                if (!byId.TryGetValue(conn.TargetMechanismId, out var target))
+                    continue;
+
+                bool childIsCycle = pathVisited.Contains(target.Id);
+                Traverse(target, conn, pathVisited, childIsCycle);
+            }
+
+            pathVisited.Remove(mech.Id);
+        }
+
+        foreach (var root in roots)
+        {
+            var pathVisited = new HashSet<Guid>();
+            Traverse(root, null, pathVisited, isCycle: false);
+            treeRoots.Add(BuildFlowNode(root, null, byId, new HashSet<Guid>(), isCycle: false));
+        }
+
+        // Include any mechanisms inside disconnected cycles so nothing disappears
+        foreach (var mech in Project.Mechanisms.Where(m => !globalVisited.Contains(m.Id)))
+        {
+            var pathVisited = new HashSet<Guid>();
+            Traverse(mech, null, pathVisited, isCycle: false);
+            treeRoots.Add(BuildFlowNode(mech, null, byId, new HashSet<Guid>(), isCycle: false));
+        }
+
+        KinematicFlowNodes = treeRoots;
+        KinematicFlowCards = new ObservableCollection<KinematicFlowCard>(cards);
+
+        var layout = KinematicGraphLayoutBuilder.Build(Project.Mechanisms, Project.Connections);
+        GraphNodes = new ObservableCollection<KinematicGraphNode>(layout.Nodes);
+        GraphEdges = new ObservableCollection<KinematicGraphEdge>(layout.Edges);
+        GraphCanvasWidth = layout.CanvasWidth;
+        GraphCanvasHeight = layout.CanvasHeight;
+    }
+
+    private KinematicFlowNode BuildFlowNode(
+        Mechanism mech,
+        MechanismConnection? incoming,
+        IReadOnlyDictionary<Guid, Mechanism> byId,
+        HashSet<Guid> pathVisited,
+        bool isCycle)
+    {
+        string badge = isCycle
+            ? "CYCLE"
+            : incoming is null
+                ? "ROOT"
+                : incoming.Type.ToString();
+
+        string subtitle = incoming is null
+            ? $"{mech.Code} · {mech.InputPowerKw:F1} kW · {mech.CalculateInputTorque().NewtonMeters:F1} N·m"
+            : $"{mech.Code} · i={incoming.GearRatio:F2}, η={incoming.Efficiency:F2} · {mech.CalculateInputTorque().NewtonMeters:F1} N·m";
+
+        var children = new ObservableCollection<KinematicFlowNode>();
+        if (!isCycle && pathVisited.Add(mech.Id))
+        {
+            foreach (var conn in Project.Connections.Where(c => c.SourceMechanismId == mech.Id))
+            {
+                if (!byId.TryGetValue(conn.TargetMechanismId, out var target))
+                    continue;
+
+                bool childIsCycle = pathVisited.Contains(target.Id);
+                children.Add(BuildFlowNode(target, conn, byId, pathVisited, childIsCycle));
+            }
+            pathVisited.Remove(mech.Id);
+        }
+
+        return new KinematicFlowNode(mech.Name, subtitle, badge, isCycle, mech, incoming, children);
+    }
+
+    [RelayCommand]
+    private void SelectGraphNode(KinematicGraphNode? node)
+    {
+        if (node is null)
+            return;
+
+        SelectedMechanism = node.Mechanism;
+    }
+
+    [RelayCommand]
+    private void SelectGraphEdge(KinematicGraphEdge? edge)
+    {
+        if (edge is null)
+            return;
+
+        SelectedConnection = edge.Connection;
+        SelectedConnectionRow = ConnectionRows.FirstOrDefault(r => r.Connection == edge.Connection);
     }
 
     [RelayCommand]
@@ -622,7 +991,7 @@ public partial class MainViewModel : ObservableObject
         return SelectedAssembly!;
     }
 
-    // --- Shaft Steps & Features Commands ---
+    // Shaft steps and features commands
     [RelayCommand]
     private void AddStep()
     {
@@ -810,7 +1179,7 @@ public partial class MainViewModel : ObservableObject
         }
     }
 
-    // --- CAD Generation & Download (.SLDPRT) ---
+    // CAD generation and download (.SLDPRT)
     [RelayCommand]
     private async Task BuildInSolidWorksAsync()
     {
@@ -911,7 +1280,7 @@ public partial class MainViewModel : ObservableObject
         StatusMessage = string.Format(Resources.StatusFmt_ExportedCad, target, bytes.Length);
     }
 
-    // --- Persistence Commands (JSON & Normalized SQLite) ---
+    // Persistence commands (JSON and normalized SQLite)
     [RelayCommand]
     private async Task SaveJsonAsync()
     {
@@ -1080,7 +1449,7 @@ public partial class MainViewModel : ObservableObject
         }
     }
 
-    // --- Parallel Async Stress Analysis (Task.WhenAll + Progress + Cancellation) ---
+    // Parallel async stress analysis (Task.WhenAll + progress + cancellation)
     [RelayCommand]
     private async Task RunParallelAnalysisAsync()
     {
@@ -1145,7 +1514,7 @@ public partial class MainViewModel : ObservableObject
     [RelayCommand]
     private void CancelOperation() => _cts?.Cancel();
 
-    // --- BOM & Tree Projection (LINQ) ---
+    // BOM and tree projection (LINQ)
     [RelayCommand]
     private void RefreshBom()
     {
