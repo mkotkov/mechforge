@@ -21,6 +21,12 @@ public partial class MainWindow : Window
             vm.SelectNode(node);
     }
 
+    private void FlowTreeView_SelectedItemChanged(object sender, RoutedPropertyChangedEventArgs<object> e)
+    {
+        if (DataContext is MainViewModel vm && e.NewValue is MainViewModel.KinematicFlowNode node)
+            vm.SelectedFlowNode = node;
+    }
+
     private void ParameterInput_Changed(object sender, RoutedEventArgs e)
     {
         if (DataContext is MainViewModel vm)
